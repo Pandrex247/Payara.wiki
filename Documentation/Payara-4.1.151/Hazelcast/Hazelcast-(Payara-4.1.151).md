@@ -141,7 +141,7 @@ To create a Cache, you will need a _CachingProvider_ and _CacheManager_. The emb
     CacheManager manager = (CacheManager) ctx.lookup("payara/CacheManager");
     
 ### 5.2.1 Using Annotations
-You can also use Java annotations to access and use the _CachingProvider_ and _CacheManager_ embedded in Payara. Inject them into your application with CDI (note, your war or jar must be an implicit or explicit bean archive i.e. contains a CDI Bean with a bean declaring annotation, an EJB Session Bean or a beans.xml file):
+You can also use Java annotations to access and use the _CachingProvider_ and _CacheManager_ embedded in Payara. Inject them into your application with CDI (note, your war or jar must be an implicit or explicit bean archive i.e. contains a CDI Bean with a bean defining annotation, an EJB Session Bean or a beans.xml file):
 
     import javax.cache.CacheManager;
     import javax.cache.spi.CachingProvider;
