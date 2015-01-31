@@ -3,13 +3,14 @@
 ## Welcome to the Payara wiki documentation page
 This page is the root page for documentation of each Payara Server release. Click on any of the page links below or in the sidebar to navigate through the documentation.
 
-### Payara 4.1.144
-* [Release Notes](Release-Notes-(Payara-4.1.144))
-* [JBatch](JBatch-(Payara-4.1.144))  
-
 ### Payara 4.1.151
 * [Release Notes](Release-Notes-(Payara-4.1.151))
 * [Hazelcast](Hazelcast-(Payara-4.1.151))
 * [JBatch](JBatch-(Payara-4.1.151))
+
+### Payara 4.1.144
+* [Release Notes](Release-Notes-(Payara-4.1.144))
+* [JBatch](JBatch-(Payara-4.1.144))  
+
 
 
