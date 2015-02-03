@@ -30,7 +30,7 @@
   * [7.4 restart-hazelcast](#74-restart-hazelcast)
 
 # 1. Overview
-This page shall cover how to use the new Hazelcast functionality introduced in Payara 4.1.151.  
+This page covers how to use the new Hazelcast functionality introduced in Payara 4.1.151.  
 Hazelcast is an In-Memory Data Grid, providing Web and EJB session persistence, and implementing JSR107 (JCache) in Payara Server.
 
 # 2. Documentation Conventions
@@ -62,7 +62,7 @@ If no target is specified, the command will enable Hazelcast on the Admin Server
 ## 3.3 Enabling Hazelcast in the domain.xml file
 * Open up the _domain.xml_ file in your text editor of choice, it can be found under _${Product\_Root}/glassfish/domains/${Domain}/config/_  
 * Find the _\<hazelcast-runtime-configuration\>_ tag under the appropriate _\<config\>_ tag (e.g. _\<config name="server-config"\>_ for the Admin Server), and add _enabled="true"_ to it, like so:  
-`<hazelcast-runtime-configuration enabled="true"></hazelcast-runtime-configuration>`
+`<hazelcast-runtime-configuration enabled="true"/>`
   * Note - If you're editing the _domain.xml_ of a domain that has not been started at least once, this tag will not exist and you will have to add it in yourself
 
 # 4. Configuring Hazelcast
@@ -78,17 +78,18 @@ From here, the following configuration options are available to you (excluding t
 |-----------------------------|--------------------------------------------------------------------------------------------------------------------------------------|
 | Dynamic                     | Determines if the Hazelcast member embedded in Payara will be restarted to apply any changes made                               |
 | Override Configuration File | Specifies the Hazelcast configuration file to use. The path specified is relative to the domain config directory.               |
-| Start Port                  | Determines the port to start Hazelcast on. If this port it in use, Hazelcast will increment this port until it finds one it can use. |
-| Multicast Port              | The multicast group for communications in the Hazelcast cluster.                                                                     |
+| Start Port                  | Determines the port to start Hazelcast on. If this port is in use, Hazelcast will increment this port until it finds one it can use. |
+| Multicast Port              | The multicast port for communications in the Hazelcast cluster.                                                                     |
 | Multicast Group             | The multicast group for communications in the Hazelcast cluster.                                                                     |
 | JNDI Name                   | The JNDI name to bind the Hazelcast instance to.                                                                                     |
 
-Enter your required values, and click _Save_. Restarting the domain or instance/cluster is not necessary for any changes made to take affect.
+Enter your required values, and click _Save_. Restarting the domain or instance/cluster is not necessary for any changes made to take effect.
 
 ## 4.2 Configuring Hazelcast using Asadmin
-As noted in the [Enabling Hazelcast using Asadmin](#32-enabling-hazelcast-using-asadmin) section, the _set-hazelcast_configuration_ asadmin command is used to both enable/disable Hazelcast, and to configure it. You can pass the _--help_ option to the command to see usage instructions in your terminal. The available configuration options can be found in [here](#71-set-hazelcast-configuration).
+As noted in the [Enabling Hazelcast using Asadmin](#32-enabling-hazelcast-using-asadmin) section, the _set-hazelcast_configuration_ asadmin command is used to both enable/disable Hazelcast, and to configure it. You can pass the _--help_ option to the command to see usage instructions in your terminal. The available configuration options can be found [here](#71-set-hazelcast-configuration).
 
-See here for an example demonstrating all of the options on a cluster called _cluster1_:  
+The following example demonstrates setting all of the options on a cluster called _cluster1_:
+  
 `asadmin set-hazelcast-configuration --enabled=true --target=cluster1 --dynamic=true -f hazelcast-config.xml --startport=5902 -g 224.2.2.3 --multicastport=6666 -j payara/Hazelcast`  
 
 ## 4.3 Configuring Hazelcast in the _domain.xml_ file
@@ -128,7 +129,7 @@ The following will initialise a _HazelcastInstance_ variable with the instance e
     Context ctx = new InitialContext();  
     HazelcastInstance instance = (HazelcastInstace) ctx.lookup("payara/Hazelcast");  
         
-You will have to wrap this in a try-catch clause, or throw the _Naming Exception_ that this generates.  
+You will have to wrap this in a try-catch clause, or throw the _Naming Exception_ that this could generate.  
 
 ## 5.2 Accessing the JSR107 Caching Provider and Cache Manager
 To create a Cache, you will need a _CachingProvider_ and _CacheManager_. The embedded Hazelcast member in Payara has a _CachingProvider_ and _CacheManager_ registered to JNDI, so you do not have to create your own. To access them, import the following classes and initialise two variables like so:
@@ -156,7 +157,7 @@ You can also use Java annotations to access and use the _CachingProvider_ and _C
 You can use Hazelcast as the persistence provider for the Web and EJB Container in a cluster. Hazelcast must be enabled for this to work, which is detailed in [section 3](#3-enabling-hazelcast) (Note, even if Hazelcast is not enabled, you will still be able to select Hazelcast as the persistence provider; the persistence will fail in these circumstances).  
 
 ## 6.1 Setting Hazelcast as the Persistence provider through the Admin Console
-Expand the configuration of the cluster you wish to set Hazelcast as the persistence provider for, and click on _Availability Service_.  
+In the left hand panel, under Configurations, expand the configuration of the cluster you wish to set Hazelcast as the persistence provider for, and click on _Availability Service_.  
 
 ### 6.1.1 For the Web Container
 To set Hazelcast as the persistence provider of the Web Container:  
