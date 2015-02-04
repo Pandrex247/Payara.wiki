@@ -43,6 +43,8 @@ _${Cluster-Config}_ - This refers to the name of a cluster configuration.
 # 3. Enabling Hazelcast
 In the default domain configuration of Payara, Hazelcast is not enabled. It can be enabled either through the Admin Console, using a command line _asadmin_ command, or through editing the _domain.xml_ file.
 
+Note - The first time you enable Hazelcast in a running domain, the Hazelcast instance will not immediately start; it will only do so when called on by an application. As such, you will not be able to use the _restart-hazelcast_ or _list-hazelcast-members_ commands until the Hazelcast instance has been started by an application. Once enabled, the Hazelcast instance will start with the domain, so a domain restart will negate this caveat.
+
 ## 3.1 Enabling Hazelcast through the Admin Console
 From the Admin Console home:
 * Click on the cluster, standalone instance, or Admin Server instance (_server_) to load the _General Information_ page of the cluster or instance.
@@ -123,6 +125,18 @@ You will need to import the following packages into your Java class:
     import com.hazelcast.core.HazelcastInstance;
     import javax.naming.Context;
     import javax.naming.InitialContext;
+
+To import the Hazelcast package, you will need to set the Payara Hazelcast package as a dependency in the project _pom.xml_ file (for Maven projects), or for you to set the Hazelcast JAR as a project dependency (if using a non-Maven based project). To add the Payara Hazelcast package as a dependency in a pom, enter the following in the dependencies section of your pom:  
+
+        <dependency>
+            <groupId>fish.payara.appserver</groupId>
+            <artifactId>payara-jsr107</artifactId>
+            <version>4.1</version>
+            <type>jar</type>
+            <scope>provided</scope>
+        </dependency>
+    
+The Hazelcast JAR (for non-Maven projects), can either be downloaded from the [Hazelcast website](http://hazelcast.org/download/), or you can make use of the JAR packaged with Payara. The JAR packaged with Payara can be found at _${Product-Root}/glassfish/modules/hazelcast.jar_.  
 
 The following will initialise a _HazelcastInstance_ variable with the instance embedded in Payara:
 
