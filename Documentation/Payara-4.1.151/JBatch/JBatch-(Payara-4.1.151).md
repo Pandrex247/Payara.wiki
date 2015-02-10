@@ -50,7 +50,7 @@ This command expects the Admin Server to be listening on port 4848. If it is not
   * Note - If you're editing the _domain.xml_ of a domain that has not been started at least once, the _batch-runtime-configuration_ tag will not exist and you will have to add it in yourself  
 
 ## 3.4 Specifying a Blank Schema Name
-If you specify a blank schema name, then the schema name will depend on the type of database being used. MySQL will use _test_, Derby will use _APP_, and Oracle, DB2 and PostgreSQL will use the username of the JDBC connection pool resource associated with the JDBC resource to which JBatch is configured to use.
+If you specify a blank schema name, then the schema name will depend on the type of database being used. MySQL will use _test_, whereas Derby, Oracle, DB2 and PostgreSQL will use the username of the JDBC connection pool resource associated with the JDBC resource to which JBatch is configured to use. Take note that this only applies if you explicitly specify the schema name as blank; the schema name will still default to _APP_ if not overwritten.
 
 # 4. Setting a Table Prefix and/or Suffix
 This release of Payara allows you to set the prefix and/or the suffix of the batch table name. This can be set via the Admin Console, in the _domain.xml_ file, or using Asadmin commands.  
