@@ -43,8 +43,6 @@ _${Cluster-Config}_ - This refers to the name of a cluster configuration.
 # 3. Enabling Hazelcast
 In the default domain configuration of Payara, Hazelcast is not enabled. It can be enabled either through the Admin Console, using a command line _asadmin_ command, or through editing the _domain.xml_ file.
 
-Note - The first time you enable Hazelcast in a running domain, the Hazelcast instance will not immediately start; it will only do so when called on by an application. As such, you will not be able to use the _restart-hazelcast_ or _list-hazelcast-members_ commands until the Hazelcast instance has been started by an application. Once enabled, the Hazelcast instance will start with the domain, so a domain restart will negate this caveat.
-
 ## 3.1 Enabling Hazelcast through the Admin Console
 From the Admin Console home:
 * Click on the cluster, standalone instance, or Admin Server instance (_server_) to load the _General Information_ page of the cluster or instance.
