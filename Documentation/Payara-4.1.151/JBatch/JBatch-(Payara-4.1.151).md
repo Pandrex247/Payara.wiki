@@ -5,6 +5,7 @@
   * [3.1 Defining a Schema name through the Admin Console](#31-defining-a-schema-name-through-the-admin-console)
   * [3.2 Defining a Schema name using Asadmin](#32-defining-a-schema-name-using-asadmin)
   * [3.3 Defining a Schema name in the domain.xml file](#33-defining-a-schema-name-in-the-domainxml-file)
+  * [3.4 Specifying a Blank Schema Name](#34-specifying-a-blank-schema-name)
 * [4. Setting a Table Prefix and/or Suffix](#4-setting-a-table-prefix-andor-suffix)
   * [4.1 Setting a Table Prefix and/or Suffix through the Admin Console](#41-setting-a-table-prefix-andor-suffix-through-the-admin-console)
   * [4.2 Setting a Table Prefix and/or Suffix using Asadmin](#42-setting-a-table-prefix-andor-suffix-using-asadmin)
@@ -21,7 +22,7 @@ _${Product-Root}_ - This is the root of the Payara server directory, referring t
 _${Domain}_ - This refers to the name of your Payara domain.  
 
 # 3. Defining a Schema name
-Included in this release of Payara is the ability to define the name of the database schema that will hold the batch tables. This can be set via the Admin Console, in the _domain.xml_ file, or using Asadmin commands.  
+Included in this release of Payara is the ability to define the name of the database schema that will hold the batch tables. This can be set via the Admin Console, in the _domain.xml_ file, or using Asadmin commands. 
 
 ## 3.1 Defining a Schema name through the Admin Console
 * Click on the instance or cluster to move to its configuration page.
@@ -47,6 +48,9 @@ This command expects the Admin Server to be listening on port 4848. If it is not
 * Find the _\<batch-runtime-configuration\>_ tag under the appropriate _\<config\>_ tag (e.g. _\<config name="server-config"\>_ for the Admin Server), and enter the schema name like so:  
 `<batch-runtime-configuration schema-name="testSchemaName"></batch-runtime-configuration>`
   * Note - If you're editing the _domain.xml_ of a domain that has not been started at least once, the _batch-runtime-configuration_ tag will not exist and you will have to add it in yourself  
+
+## 3.4 Specifying a Blank Schema Name
+If you specify a blank schema name, then the schema name will depend on the type of database being used. MySQL will use _test_, Derby will use _APP_, and Oracle, DB2 and PostgreSQL will use the username of the JDBC connection pool resource associated with the JDBC resource to which JBatch is configured to use.
 
 # 4. Setting a Table Prefix and/or Suffix
 This release of Payara allows you to set the prefix and/or the suffix of the batch table name. This can be set via the Admin Console, in the _domain.xml_ file, or using Asadmin commands.  
