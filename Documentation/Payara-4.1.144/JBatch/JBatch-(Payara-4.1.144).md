@@ -54,3 +54,6 @@ Sets the batch runtime configuration settings. This command requires the admin s
 | --datasourcelookupname | -d | Sets the name of the datasource to lookup and use. |  | Yes, or specify _executorServiceLookupName_ |
 | --executorservicelookupname | -x | Sets the name of the executor service to lookup and use. |  | Yes, or specify _datasourceLookupName_ |
 | --schemaName | -n | Sets the name of the database schema that holds the batch tables. | APP  | No |
+
+## 4.2 Notes
+JBatch will not create internally more than one set of Jbatch tables per schema. So in your schema if there exists a set of JBatch tables with prefixes and suffixes in the table names and then specify in the Glassfish JBatch configuration for the same schema above that you wish to use JBatch tables under a different name (for example no table prefix and suffix) then during the Jbatch initialisation phase, JBatch will attempt to create these tables since they do not exist. However since the table constraint names already exist for the existing JBatch tables in the same schema, table creation will fail. One can of course run a sql script to create the relevant JBatch schema objects under different names.
