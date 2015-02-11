@@ -13,7 +13,7 @@
 * [5. Using MySQL, PostgreSQL, Oracle, or DB2 with JBatch](#5-using-mysql-postgresql-oracle-or-db2-with-jbatch)
 * [6. Altered Asadmin Commands](#6-altered-asadmin-commands)
   * [6.1 set-batch-runtime-configuration](#61-set-batch-runtime-configuration)
-  * [6.2 Restrictions](#62 Restrictions)
+  * [6.2 Restrictions](## 6.2 Restrictions)
   
 # 1. Overview
 This page shall cover how to use the new JBatch functionality introduced in Payara 4.1.151.  
