@@ -11,9 +11,10 @@
   * [4.2 Setting a Table Prefix and/or Suffix using Asadmin](#42-setting-a-table-prefix-andor-suffix-using-asadmin)
   * [4.3 Setting a Table Prefix and/or Suffix in the domain.xml file](#43-setting-a-table-prefix-andor-suffix-in-the-domainxml-file)
 * [5. Using MySQL, PostgreSQL, Oracle, or DB2 with JBatch](#5-using-mysql-postgresql-oracle-or-db2-with-jbatch)
+  * [5.1 Usage Restrictions](#51-Usage-Restrictions)
 * [6. Altered Asadmin Commands](#6-altered-asadmin-commands)
   * [6.1 set-batch-runtime-configuration](#61-set-batch-runtime-configuration)
-  * [6.2 Usage Restrictions](#6.2-Usage-Restrictions)
+  
   
 # 1. Overview
 This page shall cover how to use the new JBatch functionality introduced in Payara 4.1.151.  
@@ -102,6 +103,10 @@ In the Admin Console:
 * Select the new datasource from the _Data Source Lookup Name_ drop-down menu.
 * Save the changes.
 
+## 5.1 Usage Restrictions
+
+JBatch will not create internally more than one set of Jbatch tables per schema. So in your schema if there exists a set of JBatch tables with prefixes and suffixes in the table names and then specify in the Glassfish JBatch configuration for the same schema above that you wish to use JBatch tables under a different name (for example no table prefix and suffix) then during the Jbatch initialisation phase, JBatch will attempt to create these tables since they do not exist. However since the table constraint names already exist for the existing JBatch tables in the same schema, table creation will fail. One can of course run a sql script to create the relevant JBatch schema objects under different names.
+
 # 6. Altered Asadmin Commands
 
 ## 6.1 set-batch-runtime-configuration
@@ -115,7 +120,3 @@ Sets the batch runtime configuration settings. This command requires the admin s
 | --schemaName | -n | Sets the name of the database schema that holds the batch tables. | APP | No |
 | --tablePrefix |  | Sets the prefix to apply to the batch table name. |  | No |
 | --tableSuffix |  | Sets the suffix to apply to the batch table name. |  | No |
-
-## 6.2 Usage Restrictions
-
-JBatch will not create internally more than one set of Jbatch tables per schema. So in your schema if there exists a set of JBatch tables with prefixes and suffixes in the table names and then specify in the Glassfish JBatch configuration for the same schema above that you wish to use JBatch tables under a different name (for example no table prefix and suffix) then during the Jbatch initialisation phase, JBatch will attempt to create these tables since they do not exist. However since the table constraint names already exist for the existing JBatch tables in the same schema, table creation will fail. One can of course run a sql script to create the relevant JBatch schema objects under different names.
