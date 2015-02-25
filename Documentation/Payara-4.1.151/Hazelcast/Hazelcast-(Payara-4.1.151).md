@@ -59,6 +59,10 @@ If no target is specified, the command will enable Hazelcast on the Admin Server
 
 `asadmin set-hazelcast-configuration --enabled=true --target=${Target}`
 
+The _dynamic_ option of the asadmin command defaults to false, so to enable Hazelcast without requiring a restart of the target instance/cluster, use _--dynamic=true_:
+
+`asadmin set-hazelcast-configuration --enabled=true --dynamic=true` 
+
 ## 3.3 Enabling Hazelcast in the domain.xml file
 * Open up the _domain.xml_ file in your text editor of choice, it can be found under _${Product\_Root}/glassfish/domains/${Domain}/config/_  
 * Find the _\<hazelcast-runtime-configuration\>_ tag under the appropriate _\<config\>_ tag (e.g. _\<config name="server-config"\>_ for the Admin Server), and add _enabled="true"_ to it, like so:  
@@ -232,7 +236,7 @@ Enables/Disables and configures the embedded Hazelcast member. This command requ
 |------------------------------|----------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|----------------------|-----------|
 | --enabled |  | Determines whether or not the embedded Hazelcast member is enabled or disabled. | false | Yes |
 | --target |  | The instance or cluster to configure. | server | No |
-| --dynamic |  | Enable or disable dynamic stopping and starting of the embedded Hazelcast member. | true | No |
+| --dynamic |  | Enable or disable dynamic stopping and starting of the embedded Hazelcast member. | false | No |
 | --hazelcastconfigurationfile | -f | The Hazelcast configuration file to use. The path is relative to domain config directory (_${Product\-Root}/glassfish/domains/${Domain}/config/_). Using this option to point to a valid Hazelcast configuration file will cause all other options set to be ignored. Any options not specified in the Hazelcast configuration file will revert to the Hazelcast defaults. | hazelcast-config.xml | No |
 | --startport |  | The port to run Hazelcast on. If this port is busy, the port specified will be incremented until a valid port is found. | 5900 | No |
 | --multicastgroup | -g | The multicast group for communications in the Hazelcast instance. | 224.2.2.3 | No |
