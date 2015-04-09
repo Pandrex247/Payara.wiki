@@ -52,6 +52,29 @@ OPTIONS
            been submitted to the batch runtime without impacting execution of
            the job.
 
+       --schemaName
+           The name of the database schema that will hold the batch tables
+
+	   If specified as blank, then the schema name will depend on the
+           type of database being used. MySQL will use test, whereas Derby, 
+	   Oracle, DB2 and PostgreSQL will use the username of the JDBC 
+	   connection pool resource associated with the JDBC resource to which 
+	   JBatch is configured to use.
+
+	    Take note that this only applies if you explicitly specify the 
+            schema name as blank; the schema name will still default to APP if 
+ 	    not overwritten.
+
+       --tablePrefix
+	   Sets the prefix of the batch table name
+
+	   This may be ignored by non-RDBMS based datastores.
+
+       --tableSuffix
+	   Sets the suffix of the batch table name
+
+	   This may be ignored by non-RDBMS based datastores.
+
 EXAMPLES
        Example 1, Configuring the Batch Runtime
            The following example configures the batch runtime for the default
