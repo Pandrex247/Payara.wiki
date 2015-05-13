@@ -16,17 +16,17 @@ Releases will also have a name attached to the release. For example, the name at
 From Payara 4.1.152 onwards, we will be implementing a strategy concerning pulling in changes from the GlassFish upstream, and to making changes late into a release's development time.
 
 #### Change Freeze
-Two to Three weeks before a release, we will implement a change freeze. This means that no new features or changes will go into the coming release of Payara.
+Two to three weeks before a release, we will implement a change freeze. This means that no new features or changes will go into the coming release of Payara.
 The remaining two to three weeks will be used for finding any bugs brought on by changes and fixes implemented for the coming release. If any bugs are found, these will be corrected before the release; if we can't fix it before the release date, we will simply revert the change that caused the bug (pending a review).
 
 #### GlassFish Upstream Cherry-Pick
-We aim to do three cherry picks from the GlassFish upstream for each release: once just after a release, at the beginning of the penultimate month of the release, and again at the beginning of the final month of the release (before the change freeze).
-This to try and curb any errors that may be brought in from the GlassFish upstream.
+We aim to do three cherry picks from the GlassFish upstream for each release: just after a release; at the beginning of the penultimate month of the release; and again at the beginning of the final month of the release (before the change freeze).
+This to allow us time to find and fix any errors that may be brought in from the GlassFish upstream.
 
 If a bug fix is committed to the GlassFish upstream during our change freeze, we will consider pulling in that solitary commit before the release.
 
 ## GitHub
-The Payara project is hosted on GitHub, allowing us to make use of the various tools GitHUb has integrated for managing projects.
+The Payara project is hosted on GitHub, allowing us to make use of the various tools GitHub has integrated for managing projects.
 GitHub also makes allowing the community access to view and edit the source code very easy and public.
 
 ### How to Contribute
