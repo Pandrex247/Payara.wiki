@@ -8,6 +8,7 @@ Payara has a release every quarter. Each release incorporates fixes and enhancem
 
 ### Naming Strategy
 The payara naming strategy works off of the pre-existing GlassFish Strategy. The Payara naming strategy is to append the year and quarter as the final dot version of the release. For example, for the Payara release built on GlassFish 4.1, released in quarter 3 of 2015, the version number would be payara-4.1.153.
+
 In the case of updates, we will simply attach an additional point number to the end of the version number described above. For example, if a patch is released for Payara 4.1.152, the version number would be 4.1.152.1. This will be in addition to any extra point releases that Oracle do for GlassFish, so it's possible for a version number to be something like 4.1.1.152.1!
 
 Releases will also have a name attached to the release. For example, the name attached to Payara 4.1.152 is #badassfish.
