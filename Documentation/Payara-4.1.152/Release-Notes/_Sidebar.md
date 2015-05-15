@@ -1,9 +1,9 @@
 [**Home**](Home) > [**Documentation**](Documentation) > [**Payara 4.1.152**](Documentation#payara-41152) > [**Release Notes**](Release-Notes-(Payara-4.1.152))
 
-**Payara 4.1.152.1**
+**Payara 4.1.152.1**  
 [Patch Notes](Patch-Notes-(Payara-4.1.152.1))  
 
-**Payara 4.1.152**
+**Payara 4.1.152**  
 [Release Notes](Release-Notes-(Payara-4.1.152))  
 
 **Payara 4.1.151**  
