@@ -36,7 +36,7 @@ Included in this release of Payara is the ability to define the name of the data
 This is set using the `set-batch-runtime-configuration` command.  
 The command requires you to specify the Executor or Datasource lookup name, which you can do with the _-x_ or _-d_ options respectively.  
 The command defaults to targeting the Admin Server instance (_server_), to target a different instance or cluster, use the _--target_ option.  
-TO specify the schema name, use the _--schemaName_ option, or its shortcut _-n_.  
+To specify the schema name, use the _--schemaName_ option, or its shortcut _-n_.  
 An example can be seen below:  
 
 `asadmin set-batch-runtime-configuration -d jdbc/__default --target cluster1 -n test`  
