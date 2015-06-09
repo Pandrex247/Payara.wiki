@@ -14,4 +14,4 @@ For the documentation pertaining to previous releases of Payara Server, see [her
 * [Hazelcast](Hazelcast-(Payara-4.1.152.1))
 * [JBatch](JBatch-(Payara-4.1.152.1))  
 
-##[**Previous Releases**](Previous-Releases)##  
+## [**Previous Releases**](Previous-Releases)  
