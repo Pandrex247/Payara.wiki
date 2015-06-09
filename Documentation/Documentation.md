@@ -2,6 +2,7 @@
 
 ## Welcome to the Payara wiki documentation page
 This page is the root page for documentation of the current Payara Server release. Click on any of the page links below or in the sidebar to navigate through the documentation.  
+
 For the documentation pertaining to previous releases of Payara Server, see [here](Previous-Releases).
 
 ## Current Release
