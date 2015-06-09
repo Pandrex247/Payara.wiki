@@ -1,7 +1,8 @@
 ![Payara Logo](https://s3-eu-west-1.amazonaws.com/payara.co/Fish-alone.jpg)
 
 ## Welcome to the Payara wiki documentation page
-This page is the root page for documentation of each Payara Server release. Click on any of the page links below or in the sidebar to navigate through the documentation.
+This page is the root page for documentation of the current Payara Server release. Click on any of the page links below or in the sidebar to navigate through the documentation.  
+For the documentation pertaining to previous releases of Payara Server, see [here](Previous-Releases).
 
 ## Current Release
 
@@ -9,22 +10,4 @@ This page is the root page for documentation of each Payara Server release. Clic
 * [Patch Notes](Patch-Notes-(Payara-4.1.152.1))
 * [Hazelcast](Hazelcast-(Payara-4.1.152.1))
 * [JBatch](JBatch-(Payara-4.1.152.1))  
-
-## Previous Releases
-
-### Payara 4.1.152
-* [Release Notes](Release-Notes-(Payara-4.1.152))
-* [Hazelcast](Hazelcast-(Payara-4.1.152))
-* [JBatch](JBatch-(Payara-4.1.152))  
-
-### Payara 4.1.151
-* [Release Notes](Release-Notes-(Payara-4.1.151))
-* [Hazelcast](Hazelcast-(Payara-4.1.151))
-* [JBatch](JBatch-(Payara-4.1.151))
-
-### Payara 4.1.144
-* [Release Notes](Release-Notes-(Payara-4.1.144))
-* [JBatch](JBatch-(Payara-4.1.144))  
-
-
 
