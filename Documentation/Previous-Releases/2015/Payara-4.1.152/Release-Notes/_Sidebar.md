@@ -4,3 +4,4 @@
 [Release Notes](Release-Notes-(Payara-4.1.152))  
 [Hazelcast](Hazelcast-(Payara-4.1.152))  
 [JBatch](JBatch-(Payara-4.1.152))  
+[Payara Micro](Payara-Micro-(Payara-4.1.152))  
