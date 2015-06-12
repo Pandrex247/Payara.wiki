@@ -134,7 +134,7 @@ import javax.naming.InitialContext;
 
 To import the Hazelcast package, you will need to set the Payara Hazelcast package as a dependency in the project _pom.xml_ file (for Maven projects), or for you to set the Hazelcast JAR as a project dependency (if using a non-Maven based project). To add the Payara Hazelcast package as a dependency in a pom, enter the following in the dependencies section of your pom:  
 
-```"Maven POM"
+```Maven_POM
 <dependency>
     <groupId>fish.payara.appserver</groupId>
     <artifactId>payara-jsr107</artifactId>
