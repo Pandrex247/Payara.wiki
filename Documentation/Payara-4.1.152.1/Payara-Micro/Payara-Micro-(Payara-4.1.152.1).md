@@ -26,6 +26,8 @@ Any commands listed will be written assuming they are being run from the same di
 
 Any commands listed will also be written assuming that the system environment variables have been set up to have Java on the system Path.
 
+Any paths listed throughout the documentation will use the Unix/Linux file path structure (forward slashes).
+
 # 3. Starting an Instance
 This section details the very basics of starting an instance.
 
@@ -70,19 +72,17 @@ This section details how to deploy an application.
 ## 4.1 Deploying an Application from the Command Line
 As noted in [section 3.1](#31-starting-an-instance-from-the-command-line), all Payara Micro actions are run for the Payara Micro JAR, all in one command; it is not possible to start an instance with one command, and deploy an application to it with another.
 
-The general structure of starting and configuring an instance is as follows:
+The general structure of starting, configuring, and deploying an application to an instance is as follows:
 
 ```Shell
 java -jar payara-micro.jar _--option1_ _--option2_ ...
 ```
 
-The options available can be seen by running the JAR with the `--help` option, or by consulting the [Payara Micro Command Line Options](#71-payara-micro-command-line-options) section in the [Appendices](#7-appendices).
-
-The option to deploy a WAR file to an instance is the `--deploy` option. 
+To deploy a WAR file to an instance, you need to use the `--deploy` option, followed by the path to the application to deploy. 
 See below for an example of starting a Payara Micro instance and deploying a WAR file:
 
 ```Shell
-java -jar payara-micro.jar --deploy example.war
+java -jar payara-micro.jar --deploy /home/user/example.war
 ```
 
 ## 4.2 Deploying an Application Programmatically
@@ -142,15 +142,74 @@ You **cannot**, however, configure an instance any further once it has been star
 This section details how to configure a Payara Micro instance.
 
 ## 5.1 Configuring an Instance from the Command Line
+As described in [section 4.1](#41-deploying-an-application-from-the-command-line), the starting and configuration of an instance has to be done in its entirety on one line.
+
+The options available can be seen by running the JAR with the `--help` option, or by consulting the [Payara Micro Command Line Options](#71-payara-micro-command-line-options) section in the [Appendices](#7-appendices).
+
+The general structure of starting, configuring, and deploying an application to an instance is as follows:
+
+```Shell
+java -jar payara-micro.jar _--option1_ _--option2_ ...
+```
+
+As an example, see below for starting an instance with a non-default HTTP port:
+
+```Shell
+java -jar payara-micro.jar --port 2468
+```
 
 ## 5.2 Configuring an Instance Programmatically
+There are various methods available for configuring a Payara Micro instance programmatically.
+
+The configuration methods available to you should be detected by your IDE, allowing you to view them using the auto-complete feature common to most popular IDEs. Alternatively, you can consult the [Payara Micro Configuration Methods](#72-payara-micro-configuration-methods) section in the [Appendices](#7-appendices).
+
+As noted before, in the [Deploying an Application Programmatically](#42-deploying-an-application-programmatically) section, you can either call the desired configuration commands on one line during instance initialisation, or on separate lines after creating a `PayaraMicro` variable.
+
+As also noted in the same section: you **cannot** configure an instance any further once it has been bootstrapped.
+
+As an example of configuring an instance to use a different HTTP and Cluster start port on one line, see here:
+
+```Java
+import fish.payara.micro.BootstrapException;
+import fish.payara.micro.PayaraMicro;
+
+public class EmbeddedPayara 
+{
+    public static void main(String[] args) throws BootstrapException 
+    {
+        PayaraMicro.getInstance().setHttpPort(2468).setClusterStartPort(5902).bootStrap();
+    }
+}
+```
+
+For the example of the same, but done across multiple lines, see here:
+
+```Java
+import fish.payara.micro.BootstrapException;
+import fish.payara.micro.PayaraMicro;
+
+public class EmbeddedPayara 
+{
+    public static void main(String[] args) throws BootstrapException 
+    {
+        PayaraMicro micro = PayaraMicro.getInstance();
+        micro.setHttpPort(2468);
+        micro.setClusterStartPort(5902);
+        micro.bootStrap();
+    }
+}
+```
 
 # 6. Stopping an Instance
+This section describes how to shut down a Payara Micro instance.
 
 ## 6.1 Stopping an Instance from the Command Line
+
 
 ## 6.2 Stopping an Instance Programmatically
 
 # 7. Appendices
 
 ## 7.1 Payara Micro Command Line Options
+
+## 7.2 Payara Micro Configuration Methods
