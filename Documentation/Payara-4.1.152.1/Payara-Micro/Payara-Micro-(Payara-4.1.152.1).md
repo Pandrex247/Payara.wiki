@@ -228,6 +228,7 @@ public class EmbeddedPayara
         micro.shutdown();
     }
 }
+```
 
 # 7. Payara Micro Automatic Clustering
 This section details how the Payara Micro automatic clustering works.
