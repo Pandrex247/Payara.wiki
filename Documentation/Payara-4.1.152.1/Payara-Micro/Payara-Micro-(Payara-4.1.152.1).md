@@ -204,7 +204,7 @@ java -jar payara-micro.jar --port 2468
 ## 5.2 Configuring an Instance Programmatically
 There are various methods available for configuring a Payara Micro instance programmatically.
 
-The configuration methods available to you should be detected by your IDE, allowing you to view them using the auto-complete feature common to most popular IDEs. Alternatively, you can consult the [Payara Micro Configuration Methods](#82-payara-micro-configuration-methods) section in the [Appendices](#8-appendices).
+The configuration methods available to you should be detected by your IDE, allowing you to view them using the auto-complete feature common to most popular IDEs. Alternatively, you can consult the [Payara Micro Configuration Methods](#821-payara-micro-configuration-methods) section in the [Appendices](#8-appendices).
 
 As noted before, in the [Deploying an Application Programmatically](#42-deploying-an-application-programmatically) section, you can either call the desired configuration commands on one line during instance initialisation, or on separate lines after creating a `PayaraMicro` variable.
 
