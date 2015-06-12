@@ -13,8 +13,10 @@
 * [6. Stopping an Instance](#6-stopping-an-instance)
   * [6.1 Stopping an Instance from the Command Line](#61-stopping-an-instance-from-the-command-line)
   * [6.2 Stopping an Instance Programmatically](#62-stopping-an-instance-programmatically)
-* [7. Appendices](#7-appendices)
-  * [7.1 Payara Micro Command Line Options](#71-payara-micro-command-line-options)
+* [7. Payara Micro Automatic Clustering](#7-payara-micro-automatic-clustering)
+* [8. Appendices](#8-appendices)
+  * [8.1 Payara Micro Command Line Options](#81-payara-micro-command-line-options)
+  * [8.2 Payara Micro Configuration Methods](#82-payara-micro-configuration-methods)
 
 # 1. Overview
 This page shall cover how to use Payara Micro 4.1.152.1.  
@@ -144,7 +146,7 @@ This section details how to configure a Payara Micro instance.
 ## 5.1 Configuring an Instance from the Command Line
 As described in [section 4.1](#41-deploying-an-application-from-the-command-line), the starting and configuration of an instance has to be done in its entirety on one line.
 
-The options available can be seen by running the JAR with the `--help` option, or by consulting the [Payara Micro Command Line Options](#71-payara-micro-command-line-options) section in the [Appendices](#7-appendices).
+The options available can be seen by running the JAR with the `--help` option, or by consulting the [Payara Micro Command Line Options](#81-payara-micro-command-line-options) section in the [Appendices](#8-appendices).
 
 The general structure of starting, configuring, and deploying an application to an instance is as follows:
 
@@ -161,7 +163,7 @@ java -jar payara-micro.jar --port 2468
 ## 5.2 Configuring an Instance Programmatically
 There are various methods available for configuring a Payara Micro instance programmatically.
 
-The configuration methods available to you should be detected by your IDE, allowing you to view them using the auto-complete feature common to most popular IDEs. Alternatively, you can consult the [Payara Micro Configuration Methods](#72-payara-micro-configuration-methods) section in the [Appendices](#7-appendices).
+The configuration methods available to you should be detected by your IDE, allowing you to view them using the auto-complete feature common to most popular IDEs. Alternatively, you can consult the [Payara Micro Configuration Methods](#82-payara-micro-configuration-methods) section in the [Appendices](#8-appendices).
 
 As noted before, in the [Deploying an Application Programmatically](#42-deploying-an-application-programmatically) section, you can either call the desired configuration commands on one line during instance initialisation, or on separate lines after creating a `PayaraMicro` variable.
 
@@ -208,8 +210,11 @@ This section describes how to shut down a Payara Micro instance.
 
 ## 6.2 Stopping an Instance Programmatically
 
-# 7. Appendices
+# 7. Payara Micro Automatic Clustering
+This section details how the Payara Micro automatic clustering works.
 
-## 7.1 Payara Micro Command Line Options
+# 8. Appendices
 
-## 7.2 Payara Micro Configuration Methods
+## 8.1 Payara Micro Command Line Options
+
+## 8.2 Payara Micro Configuration Methods
