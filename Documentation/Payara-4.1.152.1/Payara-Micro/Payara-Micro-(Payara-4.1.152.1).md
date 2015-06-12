@@ -6,7 +6,9 @@
   * [3.2 Starting an Instance Programmatically](#32-starting-an-instance-programmatically)
 * [4. Deploying an Application](#4-deploying-an-application)
   * [4.1 Deploying an Application from the Command Line](#41-deploying-an-application-from-the-command-line)
+    * [4.1.1 Deploying Multiple Applications from the Command Line](#411-deploying-multiple-applications-from-the-command-line)
   * [4.2 Deploying an Application Programmatically](#42-deploying-an-application-programmatically)
+    * [4.2.1 Deploying Multiple Applications Programmatically](#421-deploying-multiple-applications-programmatically)
 * [5. Configuring an Instance](#5-configuring-an-instance)
   * [5.1 Configuring an Instance from the Command Line](#51-configuring-an-instance-from-the-command-line)
   * [5.2 Configuring an Instance Programmatically](#52-configuring-an-instance-programmatically)
@@ -16,7 +18,11 @@
 * [7. Payara Micro Automatic Clustering](#7-payara-micro-automatic-clustering)
 * [8. Appendices](#8-appendices)
   * [8.1 Payara Micro Command Line Options](#81-payara-micro-command-line-options)
-  * [8.2 Payara Micro Configuration Methods](#82-payara-micro-configuration-methods)
+  * [8.2 Payara Micro API](#82-payara-micro-api)
+    * [8.2.1 Configuration Methods](#821-configuration-methods)
+    * [8.2.2 Operation Methods](#822-operation-methods)
+      * [8.2.2.1 Deployment Methods](#8221-deployment-methods)
+      * [8.2.2.2 Setup and Shutdown Methods](#8222-setup-and-shutdown-methods)
 
 # 1. Overview
 This page shall cover how to use Payara Micro 4.1.152.1.  
@@ -87,6 +93,16 @@ See below for an example of starting a Payara Micro instance and deploying a WAR
 java -jar payara-micro.jar --deploy /home/user/example.war
 ```
 
+### 4.1.1 Deploying Multiple Applications from the Command Line
+If you want to deploy multiple applications to an instance, you must use the `--deploy` option once for each application to be deployed; it does not accept multiple paths.
+
+For example, to deploy two applications:
+
+```Shell
+java -jar payara-micro.jar --deploy /home/user/example.war --deploy /home/user/test.war
+```
+
+
 ## 4.2 Deploying an Application Programmatically
 There are two methods you can use to deploy an application: `addDeployment(String pathToWar)`, and `addDeploymentFile(File file)`.
 
@@ -117,8 +133,9 @@ public class EmbeddedPayara
     public static void main(String[] args) throws BootstrapException 
     {
         File file = new File("/home/user/example.war");
-        PayaraMicro.getInstance().addDeploymentFile(file).bootStrap();     }
+        PayaraMicro.getInstance().addDeploymentFile(file).bootStrap();
     }
+}
 ```
 
 Unlike when controlling Payara Micro from the command line, you can split the instance initialisation and configuration across multiple lines methods. For example, to deploy an application on one line, and start the instance on another:
@@ -139,6 +156,30 @@ public class EmbeddedPayara
 ```
 
 You **cannot**, however, configure an instance any further once it has been started (with the `bootstrap()` method).
+
+### 4.2.1 Deploying Multiple Applications Programmatically
+Similar to when deploying multple applications from the command line, you must use call the `addDeployment` or `addDeploymentFile` method for each application you wish to deploy.
+
+For example, to deploy three applications:
+
+```Java
+import fish.payara.micro.BootstrapException;
+import fish.payara.micro.PayaraMicro;
+
+public class EmbeddedPayara 
+{
+    public static void main(String[] args) throws BootstrapException 
+    {
+        PayaraMicro micro = PayaraMicro.getInstance()
+        
+        micro.addDeployment("/home/user/example.war)
+        micro.addDeployment("/home/user/test.war")
+        micro.addDeployment("/home/user/three.war")
+        
+        micro.bootStrap();
+    }
+}
+```
 
 # 5. Configuring an Instance
 This section details how to configure a Payara Micro instance.
@@ -236,4 +277,60 @@ This section details how the Payara Micro automatic clustering works.
 
 ## 8.1 Payara Micro Command Line Options
 
-## 8.2 Payara Micro Configuration Methods
+Configuration Option | Description | Default Value
+--- | --- | ---
+`--noCluster` | Disables clustering for this instance. | _false_
+`--port` | Sets the HTTP port that the instance will bind to. | 8080
+`--sslPort` | Sets the HTTPs port that the instance will bind to. | If not set, has no value and HTTPS is disbled.
+`--mcAddress` | Sets the cluster multicast group for the instance. | 224.2.2.4
+`--mcPort` | Sets the cluster multicast port. | 2904
+`--startPort` | Sets the cluster start port number. | 5900
+`--name` | Sets the instance name. | Generated Universally Unique Identifier.
+`--rootDir` | Sets the root configuration directory and saves the configuration across restarts. | If not set, has no value and defaults to the temp directory.
+`--deploymentDir` | Sets a directory which will be scanned for WAR files for auto-deployment. | If not set, has no value and is not used.
+`--deploy` | Specifies a WAR file to deploy. | If not set, has no value and is not used.
+`--domainConfig` | Overrides the server configuration with an alternative domain.xml file. | If not set, the domain.xml contained in the Payara Micro JAR is used.
+`--minHttpThreads` | Sets the minimum number of threads in the HTTP thread pool. | 10
+`--maxHttpThreads` | Sets the maximum number of threads in the HTTP thread pool. | 10
+`--help` | Displays the configuration options and then exits. | If not set, this option is not used.
+
+## 8.2 Payara Micro API
+This section contains documentation on the Payara Micro API.
+
+### 8.2.1 Configuration Methods
+This section details the instance configuration methods of the Payara Micro API.
+
+Configuration Operand | Description | Get Method | Set Method | Default Value | Command Line Equivalent
+--- | --- | --- | --- | --- | ---
+Alternate Domain XML | Gets or sets the domain.xml used to override the default server configuration. | `File getAlternateDomainXML()` | ` PayaraMicro setAlternateDomainXML(File alternateDomainXML)` | `null` | `--domainConfig`
+Cluster Multicast Group | Gets or sets the cluster multicast group for the instance. | `String getClusterMulticastGroup()` | `Payara Micro setClusterMulticastGroup(String hzMulticastGroup)` | `null` (Default value of 224.2.2.4 set in default domain.xml is not read into instance variable) | `--mcAddress`
+Cluster Port | Gets or sets the multicast cluster port. | `int getClusterPort()` | `Payara Micro setClusterPort(int hzPort)` | -2147483648 (MIN_VALUE) (Default value of 2904 set in default domain.xml is not read into instance variable) | `--mcPort`
+Cluster Start Port | Gets or sets the start port number for the Payara Micro instance to listen on for cluster communications. | `int getClusterStartPort()` | `Payara Micro setClusterStartPort(int hzStartPort)` | -2147483648 (MIN_VALUE) (Default value of 5900 set in default configuration files is not read into instance variable) | `--startPort`
+Deployment Directory | Gets or sets the directory to be scanned for archives to deploy. | `File getDeploymentDir()` | `Payara Micro setDeploymentDir(File deploymentRoot)` | `null` | `--deploymentDir`
+HTTP Port | Gets or sets the HTTP port for the instance to bind to. | `int getHttpPort()` | `Payara Micro setHttpPort(int httpPort)` | -2147483648 (MIN_VALUE) (Default value of 8080 set in default domain.xml is not read into instance variable) | `--port`
+Instance Name | Gets or sets the name of the instance. | `String getInstanceName()` | `PayaraMicro setInstanceName(String instanceName)` | Generated Universally Unique Identifier. | `--name`
+Maximum HTTP Threads | Gets or sets the maximum number of threads in the HTTP thread pool. | `int getMaxHttpThreads()` | `Payara Micro setMaxHttpThreads(int maxHttpThreads)` | -2147483648 (MIN_VALUE) (Default value of 10 set in default domain.xml is not read into instance variable) | `--maxHttpThreads`
+Minimum HTTP Threads | Gets or sets the minimum number of threads in the HTTP thread pool. | `int getMinHttpThreads()` | `Payara Micro setMinHttpThreads(int minHttpThreads)` | -2147483648 (MIN_VALUE) (Default value of 10 set in default domain.xml is not read into instance variable) | `--minHttpThreads`
+Root Directory | Gets or sets the root configuartion directory. | `File getRootDir()` | `Payara Micro setRootDir(File rootDir)` | `null` | `--rootDir`
+HTTPS Port | Gets or sets the HTTPS port for the instance to bind to. A HTTPS port is not bound unless this value is manually set. | `int getSslPort()` | `PayaraMicro setSslPort(int sslPort)` | -2147483648 (MIN_VALUE) (Default value of 8443 set in default domain.xml is not read into instance variable) | `--sslPort`
+No Clustering | Gets or sets whether clustering is enabled or disabled for an instance. | `boolean isNoCluster()` | `PayaraMicro setNoCluster(boolean noCluster)` | _false_ | 
+
+### 8.2.2 Operation Methods
+This section details the other methods of the Payara Micro API are needed for the operation of Payara Micro instances.
+
+#### 8.2.2.1 Deployment Methods
+This section details the methods used for the deployment of applications to Payara Micro instances.
+
+Method | Description | Default Value | Command Line Equivalent
+--- | --- | --- | ---
+`PayaraMicro addDeployment(String pathToWar)` | Adds the file found at the location of the `pathToWar` parameter to the list of files to be deployed upon starting the instance. | N/A | `--deploy`
+`PayaraMicro addDeploymentFile(File file)` | Adds the file associated with the `file` parameter to the list of files to be deployed upon starting the instance. | N/A | `--deploy`
+
+#### 8.2.2.2 Setup and Shutdown Methods
+This section details the methods required for setting up Payara Micro instances.
+
+Method | Description
+`void bootStrap() throws BootstrapException` | Checks the supplied configuration parameters and starts a Payara Micro instance.
+`PayaraMicro getInstance()` | Obtains the static singleton instance of the Payara Micro server. If one does not exist, one will be created and returned.
+`PayaraMicro getInstance(boolean create)` | Obtains the static singleton instance of the Payara Micro server. If one does not exist and `create` is set to true, one will be created and returned, otherwise returns _null_.
+`void shutdown() throws BootstrapException` | Stops and shuts down the Payara Micro instance.
