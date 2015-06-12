@@ -32,7 +32,9 @@ This section details the very basics of starting an instance.
 ## 3.1 Starting an Instance from the Command Line
 To start an instance of Payara Micro from the command line, you simply run the JAR:  
 
-    java -jar payara-micro.jar
+```java
+java -jar payara-micro.jar
+```
 
 This single command is all you need to run Payara Micro instances; additional configuration options are all a part of this command.
 
