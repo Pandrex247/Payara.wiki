@@ -110,11 +110,13 @@ The following example demonstrates setting all of the options on a cluster calle
 
 See here for an example configuration demonstrating each property:
 
-    <config name="server-config">
+```XML
+<config name="server-config">
     ...  
-        <hazelcast-runtime-configuration enabled="true" hazelcast-configuration-file="hazelcast-configuration.xml" start-port="5666" multicast-group"224.2.2.4" jndi-name="payara/Hazelcast1 multicast-port="54328"></hazelcast-runtime-configuration>
+    <hazelcast-runtime-configuration enabled="true" hazelcast-configuration-file="hazelcast-configuration.xml" start-port="5666" multicast-group"224.2.2.4" jndi-name="payara/Hazelcast1 multicast-port="54328"></hazelcast-runtime-configuration>
     ...  
-    </config>
+</config>
+```
 
 # 5. Using Hazelcast in your Applications
 The following sections will detail how to use the Hazelcast embedded in Payara within your code.  
@@ -124,50 +126,60 @@ By default, the JNDI name of the hazelcast instance is _payara/Hazelcast_, thoug
 
 You will need to import the following packages into your Java class:  
 
-    import com.hazelcast.core.HazelcastInstance;
-    import javax.naming.Context;
-    import javax.naming.InitialContext;
+```Java
+import com.hazelcast.core.HazelcastInstance;
+import javax.naming.Context;
+import javax.naming.InitialContext;
+```
 
 To import the Hazelcast package, you will need to set the Payara Hazelcast package as a dependency in the project _pom.xml_ file (for Maven projects), or for you to set the Hazelcast JAR as a project dependency (if using a non-Maven based project). To add the Payara Hazelcast package as a dependency in a pom, enter the following in the dependencies section of your pom:  
 
-        <dependency>
-            <groupId>fish.payara.appserver</groupId>
-            <artifactId>payara-jsr107</artifactId>
-            <version>4.1</version>
-            <type>jar</type>
-            <scope>provided</scope>
-        </dependency>
+```Maven POM
+<dependency>
+    <groupId>fish.payara.appserver</groupId>
+    <artifactId>payara-jsr107</artifactId>
+    <version>4.1</version>
+    <type>jar</type>
+    <scope>provided</scope>
+</dependency>
+```
     
 The Hazelcast JAR (for non-Maven projects), can either be downloaded from the [Hazelcast website](http://hazelcast.org/download/), or you can make use of the JAR packaged with Payara. The JAR packaged with Payara can be found at _${Product-Root}/glassfish/modules/hazelcast.jar_.  
 
 The following will initialise a _HazelcastInstance_ variable with the instance embedded in Payara:
 
-    Context ctx = new InitialContext();  
-    HazelcastInstance instance = (HazelcastInstace) ctx.lookup("payara/Hazelcast");  
+```Java
+Context ctx = new InitialContext();  
+HazelcastInstance instance = (HazelcastInstace) ctx.lookup("payara/Hazelcast");  
+``` 
         
 You will have to wrap this in a try-catch clause, or throw the _Naming Exception_ that this could generate.  
 
 ## 5.2 Accessing the JSR107 Caching Provider and Cache Manager
 To create a Cache, you will need a _CachingProvider_ and _CacheManager_. The embedded Hazelcast member in Payara has a _CachingProvider_ and _CacheManager_ registered to JNDI, so you do not have to create your own. To access them, import the following classes and initialise two variables like so:
 
-    import javax.cache.spi.CachingProvider;
-    import javax.cache.CacheManager;
-    ...
-    Context ctx = new InitialContext();
-    CachingProvider provider = (CachingProvider) ctx.lookup("payara/CachingProvider");
-    CacheManager manager = (CacheManager) ctx.lookup("payara/CacheManager");
+```Java
+import javax.cache.spi.CachingProvider;
+import javax.cache.CacheManager;
+...
+Context ctx = new InitialContext();
+CachingProvider provider = (CachingProvider) ctx.lookup("payara/CachingProvider");
+CacheManager manager = (CacheManager) ctx.lookup("payara/CacheManager");
+```
     
 ### 5.2.1 Using Annotations
 You can also use Java annotations to access and use the _CachingProvider_ and _CacheManager_ embedded in Payara. Inject them into your application with CDI (note, your war or jar must be an implicit or explicit bean archive i.e. contains a CDI Bean with a bean defining annotation, an EJB Session Bean or a beans.xml file):
 
-    import javax.cache.CacheManager;
-    import javax.cache.spi.CachingProvider;
-    import javax.inject.Inject;
-    ...
-    @Inject 
-    CacheManager manager;
-    @Inject
-    CachingProvider provider;
+```Java
+import javax.cache.CacheManager;
+import javax.cache.spi.CachingProvider;
+import javax.inject.Inject;
+...
+@Inject 
+CacheManager manager;
+@Inject
+CachingProvider provider;
+```
 
 # 6. Using Hazelcast for the Web and EJB Container Persistence
 You can use Hazelcast as the persistence provider for the Web and EJB Container in a cluster. Hazelcast must be enabled for this to work, which is detailed in [section 3](#3-enabling-hazelcast) (Note, even if Hazelcast is not enabled, you will still be able to select Hazelcast as the persistence provider; the persistence will fail in these circumstances).  
@@ -204,28 +216,32 @@ Configuring the persistence provider via the _domain.xml_ file requires editing 
 ### 6.3.1 For the Web Container
 To set Hazelcast as the persistence provider of the web container, edit _domain.xml_ as follows:  
 
-    <config name="${Cluster-Config}">
+```XML
+<config name="${Cluster-Config}">
+    ...
+    <availability-service>
         ...
-        <availability-service>
-            ...
-            <web-container-availability persistence-type="hazelcast"></web-container-availability>
-            ...
-        </availability-service>
+        <web-container-availability persistence-type="hazelcast"></web-container-availability>
         ...
-    </config>
+    </availability-service>
+    ...
+</config>
+```
 
 ### 6.3.2 For the EJB Container
 To set Hazelcast as the persistence provider of the web container, edit _domain.xml_ as follows:  
 
-    <config name="${Cluster-Config}">
+```XML
+<config name="${Cluster-Config}">
+    ...
+    <availability-service>
         ...
-        <availability-service>
-            ...
-            <ejb-container-availability sfsb-ha-persistence-type="hazelcast"></ejb-container-availability>
-            ...
-        </availability-service>
+        <ejb-container-availability sfsb-ha-persistence-type="hazelcast"></ejb-container-availability>
         ...
-    </config>
+    </availability-service>
+    ...
+</config>
+```
 
 # 7. Asadmin Commands
 
