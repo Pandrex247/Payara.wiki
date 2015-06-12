@@ -274,6 +274,22 @@ public class EmbeddedPayara
 # 7. Payara Micro Automatic Clustering
 This section details how the Payara Micro automatic clustering works.
 
+The integration of Hazelcast into Payara Micro allows instances to automatically, and dynamically, cluster together. When two instances are pointed at the same multicast address and port, they will automatically cluster together. 
+
+You can see evidence of the automatic clustering by simply starting two instances (with different HTTP port configurations), and you should see the following in the log output:
+
+```
+Members [2] {
+        Member [192.168.174.130]:5900 this
+        Member [192.168.174.130]:5901
+```
+
+The `--startPort` option is used to determine which port the Payara Micro instance will **first** try to bind to, if the port is already bound to (say, by another Payara Micro instance), then the Payara Micro instance will simply increment the _startPort_ value and try again until it finds a port it can bind to.
+
+For example, if there are already two Payara Micro instances running, which have bound ports 5900 and 5901, then a third instance started with a _startPort_ value of 5900 will first try to bind to 5900, then to 5901, then finally settle on 5902.
+
+If you wish to have multiple clusters, then you can make use of the `--mcAddress` and ``mcPort` options to define a different multicast address and port; assign a different address and port to each set of instances you wish to operate in a separate cluster and they will automatically make their own cluster on the new multicast address and port.
+
 # 8. Appendices
 
 ## 8.1 Payara Micro Command Line Options
@@ -282,7 +298,7 @@ Configuration Option | Description | Default Value
 --- | --- | ---
 `--noCluster` | Disables clustering for this instance. | _false_
 `--port` | Sets the HTTP port that the instance will bind to. | 8080
-`--sslPort` | Sets the HTTPs port that the instance will bind to. | If not set, has no value and HTTPS is disbled.
+`--sslPort` | Sets the HTTPs port that the instance will bind to. | If not set, has no value and HTTPS is disabled.
 `--mcAddress` | Sets the cluster multicast group for the instance. | 224.2.2.4
 `--mcPort` | Sets the cluster multicast port. | 2904
 `--startPort` | Sets the cluster start port number. | 5900
