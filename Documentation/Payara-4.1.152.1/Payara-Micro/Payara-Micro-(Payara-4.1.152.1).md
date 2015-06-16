@@ -16,13 +16,14 @@
   * [6.1 Stopping an Instance from the Command Line](#61-stopping-an-instance-from-the-command-line)
   * [6.2 Stopping an Instance Programmatically](#62-stopping-an-instance-programmatically)
 * [7. Payara Micro Automatic Clustering](#7-payara-micro-automatic-clustering)
-* [8. Appendices](#8-appendices)
-  * [8.1 Payara Micro Command Line Options](#81-payara-micro-command-line-options)
-  * [8.2 Payara Micro API](#82-payara-micro-api)
-    * [8.2.1 Configuration Methods](#821-configuration-methods)
-    * [8.2.2 Operation Methods](#822-operation-methods)
-      * [8.2.2.1 Deployment Methods](#8221-deployment-methods)
-      * [8.2.2.2 Setup and Shutdown Methods](#8222-setup-and-shutdown-methods)
+* [8. Payara Micro and Maven](#8-payara-micro-and-maven)
+* [9. Appendices](#9-appendices)
+  * [9.1 Payara Micro Command Line Options](#91-payara-micro-command-line-options)
+  * [9.2 Payara Micro API](#92-payara-micro-api)
+    * [9.2.1 Configuration Methods](#921-configuration-methods)
+    * [9.2.2 Operation Methods](#922-operation-methods)
+      * [9.2.2.1 Deployment Methods](#9221-deployment-methods)
+      * [9.2.2.2 Setup and Shutdown Methods](#9222-setup-and-shutdown-methods)
 
 # 1. Overview
 This page shall cover how to use Payara Micro 4.1.152.1.  
@@ -49,7 +50,7 @@ java -jar payara-micro.jar
 This single command is all you need to run Payara Micro instances; additional configuration options are all a part of this command.
 
 ## 3.2 Starting an Instance Programmatically
-You need to import two classes from the fish.payara.micro package (contained in the Payara Micro JAR):  
+You need to import two classes from the fish.payara.micro package (contained in the Payara Micro JAR, see [section 8](#8-payara-micro-and-maven) for instructions on importing this JAR with Maven):  
 
 ```Java
 import fish.payara.micro.BootstrapException;
@@ -94,7 +95,7 @@ java -jar payara-micro.jar --deploy /home/user/example.war
 ```
 
 ### 4.1.1 Deploying Multiple Applications from the Command Line
-If you want to deploy multiple applications to an instance, you must use the `--deploy` option once for each application to be deployed; it does not accept multiple paths.
+If you want to deploy multiple applications to an instance with the ``--deploy` option, you must use it once for each application to be deployed; it does not accept multiple paths.
 
 For example, to deploy two applications:
 
@@ -102,6 +103,11 @@ For example, to deploy two applications:
 java -jar payara-micro.jar --deploy /home/user/example.war --deploy /home/user/test.war
 ```
 
+Alternatively, you can use the `--deploymentDir` option. This option specifies a directory to scan for deployable archives, allowing you to store all of the applications you wish to be deployed in a directory, and have them be deployed automatically upon instance startup.
+
+```Shell
+java -jar payara-micro.jar --deploymentDir /home/user/deployments
+```
 
 ## 4.2 Deploying an Application Programmatically
 There are two methods you can use to deploy an application: `addDeployment(String pathToWar)`, and `addDeploymentFile(File file)`.
@@ -170,12 +176,31 @@ public class EmbeddedPayara
 {
     public static void main(String[] args) throws BootstrapException 
     {
-        PayaraMicro micro = PayaraMicro.getInstance()
+        PayaraMicro micro = PayaraMicro.getInstance();
         
-        micro.addDeployment("/home/user/example.war)
-        micro.addDeployment("/home/user/test.war")
-        micro.addDeployment("/home/user/three.war")
+        micro.addDeployment("/home/user/example.war);
+        micro.addDeployment("/home/user/test.war");
+        micro.addDeployment("/home/user/three.war");
         
+        micro.bootStrap();
+    }
+}
+```
+
+Alternatively, you can use the programmatic equivalent of the `--deploymentDir` command line option (described in [section 4.1.1](#411-deploying-multiple-applications-from-the-command-line)): the `setDeploymentDir(File deploymentRoot)` method:
+
+```Java
+import fish.payara.micro.BootstrapException;
+import fish.payara.micro.PayaraMicro;
+import java.io.File;
+
+public class EmbeddedPayara 
+{
+    public static void main(String[] args) throws BootstrapException 
+    {
+        File deployments = new File("/home/user/deployments/");
+        PayaraMicro micro = PayaraMicro.getInstance();
+        micro.setDeploymentDir(deployments);
         micro.bootStrap();
     }
 }
@@ -187,7 +212,7 @@ This section details how to configure a Payara Micro instance.
 ## 5.1 Configuring an Instance from the Command Line
 As described in [section 4.1](#41-deploying-an-application-from-the-command-line), the starting and configuration of an instance has to be done in its entirety on one line.
 
-The options available can be seen by running the JAR with the `--help` option, or by consulting the [Payara Micro Command Line Options](#81-payara-micro-command-line-options) section in the [Appendices](#8-appendices).
+The options available can be seen by running the JAR with the `--help` option, or by consulting the [Payara Micro Command Line Options](#91-payara-micro-command-line-options) section in the [Appendices](#9-appendices).
 
 The general structure of starting, configuring, and deploying an application to an instance is as follows:
 
@@ -204,7 +229,7 @@ java -jar payara-micro.jar --port 2468
 ## 5.2 Configuring an Instance Programmatically
 There are various methods available for configuring a Payara Micro instance programmatically.
 
-The configuration methods available to you should be detected by your IDE, allowing you to view them using the auto-complete feature common to most popular IDEs. Alternatively, you can consult the [Payara Micro Configuration Methods](#821-payara-micro-configuration-methods) section in the [Appendices](#8-appendices).
+The configuration methods available to you should be detected by your IDE, allowing you to view them using the auto-complete feature common to most popular IDEs. Alternatively, you can consult the [Payara Micro Configuration Methods](#921-payara-micro-configuration-methods) section in the [Appendices](#9-appendices).
 
 As noted before, in the [Deploying an Application Programmatically](#42-deploying-an-application-programmatically) section, you can either call the desired configuration commands on one line during instance initialisation, or on separate lines after creating a `PayaraMicro` variable.
 
@@ -290,9 +315,22 @@ For example, if there are already two Payara Micro instances running, which have
 
 If you wish to have multiple clusters, then you can make use of the `--mcAddress` and ``mcPort` options to define a different multicast address and port; assign a different address and port to each set of instances you wish to operate in a separate cluster and they will automatically make their own cluster on the new multicast address and port.
 
-# 8. Appendices
+# 8. Payara Micro and Maven
+Payara Micro has been uploaded to Maven central, allowing you to include it as a dependency in your POM. This allows you to easily add the required Payara Micro classes and methods to your application to use Payara Micro programmatically.
 
-## 8.1 Payara Micro Command Line Options
+In your project's POM, include the following dependency:
+
+```MAVEN_POM
+<dependency>
+    <groupId>fish.payara.extras</groupId>
+    <artifactId>payara-micro</artifactId>
+    <version>4.1.152.1</version>
+</dependency>
+```
+
+# 9. Appendices
+
+## 9.1 Payara Micro Command Line Options
 
 Configuration Option | Description | Default Value
 --- | --- | ---
@@ -311,10 +349,10 @@ Configuration Option | Description | Default Value
 `--maxHttpThreads` | Sets the maximum number of threads in the HTTP thread pool. | 10
 `--help` | Displays the configuration options and then exits. | If not set, this option is not used.
 
-## 8.2 Payara Micro API
+## 9.2 Payara Micro API
 This section contains documentation on the Payara Micro API.
 
-### 8.2.1 Configuration Methods
+### 9.2.1 Configuration Methods
 This section details the instance configuration methods of the Payara Micro API.
 
 Configuration Operand | Description | Get Method | Set Method | Default Value | Command Line Equivalent
@@ -332,10 +370,10 @@ Root Directory | Gets or sets the root configuartion directory. | `File getRootD
 HTTPS Port | Gets or sets the HTTPS port for the instance to bind to. A HTTPS port is not bound unless this value is manually set. | `int getSslPort()` | `PayaraMicro setSslPort(int sslPort)` | -2147483648 (MIN_VALUE) (Default value of 8443 set in default domain.xml is not read into instance variable) | `--sslPort`
 No Clustering | Gets or sets whether clustering is enabled or disabled for an instance. | `boolean isNoCluster()` | `PayaraMicro setNoCluster(boolean noCluster)` | _false_ | 
 
-### 8.2.2 Operation Methods
+### 9.2.2 Operation Methods
 This section details the other methods of the Payara Micro API are needed for the operation of Payara Micro instances.
 
-#### 8.2.2.1 Deployment Methods
+#### 9.2.2.1 Deployment Methods
 This section details the methods used for the deployment of applications to Payara Micro instances.
 
 Method | Description | Default Value | Command Line Equivalent
@@ -343,7 +381,7 @@ Method | Description | Default Value | Command Line Equivalent
 `PayaraMicro addDeployment(String pathToWar)` | Adds the file found at the location of the `pathToWar` parameter to the list of files to be deployed upon starting the instance. | N/A | `--deploy`
 `PayaraMicro addDeploymentFile(File file)` | Adds the file associated with the `file` parameter to the list of files to be deployed upon starting the instance. | N/A | `--deploy`
 
-#### 8.2.2.2 Setup and Shutdown Methods
+#### 9.2.2.2 Setup and Shutdown Methods
 This section details the methods required for setting up Payara Micro instances.
 
 Method | Description

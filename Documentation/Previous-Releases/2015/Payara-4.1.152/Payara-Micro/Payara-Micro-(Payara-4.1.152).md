@@ -94,7 +94,7 @@ java -jar payara-micro.jar --deploy /home/user/example.war
 ```
 
 ### 4.1.1 Deploying Multiple Applications from the Command Line
-If you want to deploy multiple applications to an instance, you must use the `--deploy` option once for each application to be deployed; it does not accept multiple paths.
+If you want to deploy multiple applications to an instance with the ``--deploy` option, you must use it once for each application to be deployed; it does not accept multiple paths.
 
 For example, to deploy two applications:
 
@@ -102,6 +102,11 @@ For example, to deploy two applications:
 java -jar payara-micro.jar --deploy /home/user/example.war --deploy /home/user/test.war
 ```
 
+Alternatively, you can use the `--deploymentDir` option. This option specifies a directory to scan for deployable archives, allowing you to store all of the applications you wish to be deployed in a directory, and have them be deployed automatically upon instance startup.
+
+```Shell
+java -jar payara-micro.jar --deploymentDir /home/user/deployments
+```
 
 ## 4.2 Deploying an Application Programmatically
 There are two methods you can use to deploy an application: `addDeployment(String pathToWar)`, and `addDeploymentFile(File file)`.
@@ -170,12 +175,31 @@ public class EmbeddedPayara
 {
     public static void main(String[] args) throws BootstrapException 
     {
-        PayaraMicro micro = PayaraMicro.getInstance()
+        PayaraMicro micro = PayaraMicro.getInstance();
         
-        micro.addDeployment("/home/user/example.war)
-        micro.addDeployment("/home/user/test.war")
-        micro.addDeployment("/home/user/three.war")
+        micro.addDeployment("/home/user/example.war);
+        micro.addDeployment("/home/user/test.war");
+        micro.addDeployment("/home/user/three.war");
         
+        micro.bootStrap();
+    }
+}
+```
+
+Alternatively, you can use the programmatic equivalent of the `--deploymentDir` command line option (described in [section 4.1.1](#411-deploying-multiple-applications-from-the-command-line)): the `setDeploymentDir(File deploymentRoot)` method:
+
+```Java
+import fish.payara.micro.BootstrapException;
+import fish.payara.micro.PayaraMicro;
+import java.io.File;
+
+public class EmbeddedPayara 
+{
+    public static void main(String[] args) throws BootstrapException 
+    {
+        File deployments = new File("/home/user/deployments/");
+        PayaraMicro micro = PayaraMicro.getInstance();
+        micro.setDeploymentDir(deployments);
         micro.bootStrap();
     }
 }
