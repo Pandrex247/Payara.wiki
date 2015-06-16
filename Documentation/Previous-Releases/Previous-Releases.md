@@ -9,7 +9,7 @@ Click on any of the page links below or in the sidebar to navigate through the d
 * [Release Notes](Release-Notes-(Payara-4.1.152))
 * [Hazelcast](Hazelcast-(Payara-4.1.152))
 * [JBatch](JBatch-(Payara-4.1.152))  
-* [Payara Micro](Payara-Micro-(4.1.152))
+* [Payara Micro](Payara-Micro-(Payara-4.1.152))
 
 ### Payara 4.1.151
 * [Release Notes](Release-Notes-(Payara-4.1.151))
