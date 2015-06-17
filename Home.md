@@ -5,6 +5,7 @@
 In this wiki you will find documentation for how to use the new features integrated into Payara Server, as well as other useful information.
 
 ## [Build Instructions](Build-Instructions)
+On this page you'll find the instructions for building Payara from the source code.
 
 ## [Documentation](Documentation)
 On this page you'll find the documentation for each of the releases of Payara Server.
