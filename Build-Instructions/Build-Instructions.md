@@ -55,4 +55,4 @@ To save some time on the main build Payara Micro is not automatically built from
 ```Shell
 cd appserver/extras/embedded/payara-micro
 mvn clean install -DskipTests
-```Shell
+```
