@@ -56,3 +56,5 @@ To save some time on the main build Payara Micro is not automatically built from
 cd appserver/extras/embedded/payara-micro
 mvn clean install -DskipTests
 ```
+
+After the build has completed the Payara Micro jar is in the target directory.
