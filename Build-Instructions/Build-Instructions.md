@@ -47,3 +47,12 @@ This will build Payara and run the integrated GlassFish unit tests. To save a bi
 ```Shell
 mvn clean install -DskipTests
 ```
+
+## Building Payara Micro
+
+To save some time on the main build Payara Micro is not automatically built from the top level maven project. To build Payara Micro you must previously build the full Payara as described above. Once that has been built
+
+```Shell
+cd appserver/extras/embedded/payara-micro
+mvn clean install -DskipTests
+```Shell
