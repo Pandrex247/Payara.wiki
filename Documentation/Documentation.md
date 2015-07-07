@@ -1,7 +1,9 @@
 ![Payara Logo](https://s3-eu-west-1.amazonaws.com/payara.co/Fish-alone.jpg)
 
 ## Welcome to the Payara Wiki Documentation page
-This page is the root page for documentation of the current Payara Server release.  
+This page is the root page for documentation of the current Payara Server release.
+
+Payara is built from GlassFish Open Source Edition 4.x, full documentation for GlassFish is available https://glassfish.java.net/documentation.html  
 
 Click on any of the page links below or in the sidebar to navigate through the documentation.  
 
