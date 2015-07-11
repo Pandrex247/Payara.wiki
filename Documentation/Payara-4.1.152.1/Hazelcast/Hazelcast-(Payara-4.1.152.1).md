@@ -81,7 +81,7 @@ From here, the following configuration options are available to you (excluding t
 | Property                    | Description                                                                                                                          |
 |-----------------------------|--------------------------------------------------------------------------------------------------------------------------------------|
 | Dynamic                     | Determines if the Hazelcast member embedded in Payara will be restarted to apply any changes made                               |
-| Override Configuration File | Specifies the Hazelcast configuration file to use. The path specified is relative to the domain config directory.               |
+| Override Configuration File | Specifies the Hazelcast configuration file to use. The path specified is relative to the domain config directory. If you are using a custom GlassFish server configuration for a cluster or standalone instance e.g. cluster-config then the hazelcast configuration file should be placed in the directory with the same name e.g. $domain_root/config/cluster-config. This will ensure it is replicated to the node during startup.                |
 | Start Port                  | Determines the port to start Hazelcast on. If this port is in use, Hazelcast will increment this port until it finds one it can use. |
 | Multicast Port              | The multicast port for communications in the Hazelcast cluster.                                                                     |
 | Multicast Group             | The multicast group for communications in the Hazelcast cluster.                                                                     |
