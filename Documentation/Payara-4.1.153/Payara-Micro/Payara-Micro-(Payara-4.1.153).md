@@ -17,13 +17,14 @@
   * [6.2 Stopping an Instance Programmatically](#62-stopping-an-instance-programmatically)
 * [7. Payara Micro Automatic Clustering](#7-payara-micro-automatic-clustering)
 * [8. Payara Micro and Maven](#8-payara-micro-and-maven)
-* [9. Appendices](#9-appendices)
-  * [9.1 Payara Micro Command Line Options](#91-payara-micro-command-line-options)
-  * [9.2 Payara Micro API](#92-payara-micro-api)
-    * [9.2.1 Configuration Methods](#921-configuration-methods)
-    * [9.2.2 Operation Methods](#922-operation-methods)
-      * [9.2.2.1 Deployment Methods](#9221-deployment-methods)
-      * [9.2.2.2 Setup and Shutdown Methods](#9222-setup-and-shutdown-methods)
+* [9. Payara Micro HTTP and HTTPS Auto-Binding](#9-payara-micro-http-and-https-auto-binding)
+* [10. Appendices](#10-appendices)
+  * [10.1 Payara Micro Command Line Options](#101-payara-micro-command-line-options)
+  * [10.2 Payara Micro API](#102-payara-micro-api)
+    * [10.2.1 Configuration Methods](#1021-configuration-methods)
+    * [10.2.2 Operation Methods](#1022-operation-methods)
+      * [10.2.2.1 Deployment Methods](#10221-deployment-methods)
+      * [10.2.2.2 Setup and Shutdown Methods](#10222-setup-and-shutdown-methods)
 
 # 1. Overview
 This page shall cover how to use Payara Micro 4.1.152.1.  
@@ -212,7 +213,7 @@ This section details how to configure a Payara Micro instance.
 ## 5.1 Configuring an Instance from the Command Line
 As described in [section 4.1](#41-deploying-an-application-from-the-command-line), the starting and configuration of an instance has to be done in its entirety on one line.
 
-The options available can be seen by running the JAR with the `--help` option, or by consulting the [Payara Micro Command Line Options](#91-payara-micro-command-line-options) section in the [Appendices](#9-appendices).
+The options available can be seen by running the JAR with the `--help` option, or by consulting the [Payara Micro Command Line Options](#101-payara-micro-command-line-options) section in the [Appendices](#10-appendices).
 
 The general structure of starting, configuring, and deploying an application to an instance is as follows:
 
@@ -229,7 +230,7 @@ java -jar payara-micro.jar --port 2468
 ## 5.2 Configuring an Instance Programmatically
 There are various methods available for configuring a Payara Micro instance programmatically.
 
-The configuration methods available to you should be detected by your IDE, allowing you to view them using the auto-complete feature common to most popular IDEs. Alternatively, you can consult the [Payara Micro Configuration Methods](#921-payara-micro-configuration-methods) section in the [Appendices](#9-appendices).
+The configuration methods available to you should be detected by your IDE, allowing you to view them using the auto-complete feature common to most popular IDEs. Alternatively, you can consult the [Payara Micro Configuration Methods](#1021-payara-micro-configuration-methods) section in the [Appendices](#10-appendices).
 
 As noted before, in the [Deploying an Application Programmatically](#42-deploying-an-application-programmatically) section, you can either call the desired configuration commands on one line during instance initialisation, or on separate lines after creating a `PayaraMicro` variable.
 
@@ -328,9 +329,33 @@ In your project's POM, include the following dependency:
 </dependency>
 ```
 
-# 9. Appendices
+# 9. Payara Micro HTTP and HTTPS Auto-Binding
+Payara Micro supports an auto-binding feature for its HTTP and HTTPS port, allowing Payara Micro to dynamically find a free HTTP or HTTPS port as required during startup.
 
-## 9.1 Payara Micro Command Line Options
+This feature is controlled through these three options:  
+* --autoBindHttp – Enables auto-bind functionality for the HTTP port  
+* --autoBindSsl – Enables auto-bind functionality for the HTTPS port  
+* --autoBindRange – Sets the range for the auto-bind feature  
+
+When auto-binding is enabled, Payara Micro will attempt to connect to the port specified with the `--port` or `--sslPort` option (or, if these options are not specified, to port 8080 and 8181 respectively), and if that port is busy, it will instead try to bind on the next port up, repeating this process until it finds a free port, or the `--autoBindRange` limiter is reached.  
+
+For example, if ports 8080, 8081, and 8181 were busy, and ports 8082 and 8182 were free, then starting Payara Micro with the following command would have the HTTP port bind to 8082 and the HTTPS port bind to 8182:
+
+```Shell
+java -jar payara-micro.jar --autoBindHttp --sslPort 8181 --autoBindSsl
+```
+
+Whereas the following would fail to start in the same situation because `--autoBindRange` is not large enough (no free port within the range of 8080-8081):
+
+```Shell
+java -jar payara-micro.jar --port 8080 --autoBindHttp --sslPort 8181 --autoBindSsl --autoBindRange 1
+```
+
+Be aware that the auto-bind feature does not currently read port values from domain.xml files; if the `--port` and `--sslPort` options are not used, then the `--autoBindHttp` and `--autoBindSsl` options will assume that the HTTP and HTTPS ports will be at the default values of 8080 and 8181 respectively.
+
+# 10. Appendices
+
+## 10.1 Payara Micro Command Line Options
 
 Configuration Option | Description | Default Value
 --- | --- | ---
@@ -347,12 +372,16 @@ Configuration Option | Description | Default Value
 `--domainConfig` | Overrides the server configuration with an alternative domain.xml file. | If not set, the domain.xml contained in the Payara Micro JAR is used.
 `--minHttpThreads` | Sets the minimum number of threads in the HTTP thread pool. | 10
 `--maxHttpThreads` | Sets the maximum number of threads in the HTTP thread pool. | 10
+`--hzConfigFile` | Sets the Hazelcast configuration file to use for overriding the in-built Hazelcast cluster configuration. | if not set, the in-built Hazelcast configuration file is used.
+`--autoBindHttp` | Enables auto-binding for the HTTP port | _false_
+`--autoBindSsl` | Enables auto-binding for the HTTPS port | _false_
+`--autoBindRange` | Sets the range for HTTP and HTTPS port auto-binding. | 5
 `--help` | Displays the configuration options and then exits. | If not set, this option is not used.
 
-## 9.2 Payara Micro API
+## 10.2 Payara Micro API
 This section contains documentation on the Payara Micro API.
 
-### 9.2.1 Configuration Methods
+### 10.2.1 Configuration Methods
 This section details the instance configuration methods of the Payara Micro API.
 
 Configuration Operand | Description | Get Method | Set Method | Default Value | Command Line Equivalent
@@ -370,10 +399,10 @@ Root Directory | Gets or sets the root configuartion directory. | `File getRootD
 HTTPS Port | Gets or sets the HTTPS port for the instance to bind to. A HTTPS port is not bound unless this value is manually set. | `int getSslPort()` | `PayaraMicro setSslPort(int sslPort)` | -2147483648 (MIN_VALUE) (Default value of 8443 set in default domain.xml is not read into instance variable) | `--sslPort`
 No Clustering | Gets or sets whether clustering is enabled or disabled for an instance. | `boolean isNoCluster()` | `PayaraMicro setNoCluster(boolean noCluster)` | _false_ | 
 
-### 9.2.2 Operation Methods
+### 10.2.2 Operation Methods
 This section details the other methods of the Payara Micro API are needed for the operation of Payara Micro instances.
 
-#### 9.2.2.1 Deployment Methods
+#### 10.2.2.1 Deployment Methods
 This section details the methods used for the deployment of applications to Payara Micro instances.
 
 Method | Description | Default Value | Command Line Equivalent
@@ -381,7 +410,7 @@ Method | Description | Default Value | Command Line Equivalent
 `PayaraMicro addDeployment(String pathToWar)` | Adds the file found at the location of the `pathToWar` parameter to the list of files to be deployed upon starting the instance. | N/A | `--deploy`
 `PayaraMicro addDeploymentFile(File file)` | Adds the file associated with the `file` parameter to the list of files to be deployed upon starting the instance. | N/A | `--deploy`
 
-#### 9.2.2.2 Setup and Shutdown Methods
+#### 10.2.2.2 Setup and Shutdown Methods
 This section details the methods required for setting up Payara Micro instances.
 
 Method | Description
