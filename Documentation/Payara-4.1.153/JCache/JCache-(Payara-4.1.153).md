@@ -56,8 +56,7 @@ import javax.cache.Cache;
 Cache cache;
 ```
 
-The name of this cache will be the canonical name of the class it is created in, e.g. `fish.payara.jcache.JCacheTest`.
-JMX Statistics and management will also be enabled for this cache.
+The name of this cache will be the canonical name of the class it is created in. Caches created in this way will also have JMX statistics and management enabled.
 
 ### 3.2.1 Creating a custom Cache using Injection
 You can determine the name and other attributes of a cache created through injection using the `@NamedCache` annotation.
