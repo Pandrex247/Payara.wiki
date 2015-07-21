@@ -41,4 +41,58 @@ CacheManager manager;
 CachingProvider provider;
 ```
 
+## 3.2 Creating a Cache using Injection
+You can create a cache using either the `getCache` method of a Cache Manager, or using injection. Creating the cache with injection uses the Caching Provider and Cache Manager described above.
+
+Creating a cache with injection can be done like so:
+
+```Java
+import javax.inject.Inject;
+import javax.cache.Cache;
+...
+@Inject
+Cache cache;
+```
+
+The name of this cache will be the canonical name of the class it is created in, e.g. `fish.payara.jcache.JCacheTest`.
+
+### 3.2.1 Create a custom Cache using Injection
+You can determine the name and other attributes of a cache created through injection using the `@NamedCache` annotation.
+
+You can specify the desired custom values as a comma separated list of parameters of the `NamedCache` annotation when creating a cache.
+
+For example, to inject a cache with a custom name and with JMX management enabled:
+
+```Java
+import fish.payara.cdi.jsr107.impl.NamedCache;
+import javax.inject.Inject;
+import javax.cache.Cache;
+...
+@NamedCache(cacheName = "custom", managementEnabled = true)
+@Inject
+Cache cache;
+```
+
+The full array of parameters can be seen in the [Named Cache](#41-named-cache-annotation) section of the [appendix](#4-appendix).
+
+# 4. Appendices
+
+## 4.1 Named Cache Annotation
+
+Configuration Option | Description | Default Value
+--- | --- | ---
+`cacheName` | Sets the name of the cache. | The canonical class name of the injected class.
+`keyClass` | Sets the class of the cache keys. | _Object.class_
+`valueClass` | Sets the class of the cache values. | _Object.class_
+`statisticsEnabled` | Enables or disables statistics. | _false_
+`managementEnabled` | Enables or disables JMX management. | _false_
+`readThrough` | Enables or disables cache read through. If set to true, a _CacheLoader_ factory class must be specified. | _false_
+`writeThrough` | Enables or disables cache write through. If set to true, a _CacheWriter_ factory class must be specified. | _false_
+`cacheLoaderFactoryClass` | Sets the _CacheLoader_ factory class to be attached to the cache. | _Object.class_
+`cacheWriterFactoryClass` | Sets the _CacheWriter_ factory class to be attached to the cache. | _Object.class_
+`expiryPolicyFactoryClass` | Sets the _ExpiryPolicy_ factory class to be attached to the cache. | _Object.class_
+
+
+
+
 
