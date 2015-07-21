@@ -57,6 +57,7 @@ Cache cache;
 ```
 
 The name of this cache will be the canonical name of the class it is created in, e.g. `fish.payara.jcache.JCacheTest`.
+JMX Statistics and management will also be enabled for this cache.
 
 ### 3.2.1 Creating a custom Cache using Injection
 You can determine the name and other attributes of a cache created through injection using the `@NamedCache` annotation.
@@ -83,16 +84,16 @@ The full array of parameters can be seen in the [Named Cache](#41-named-cache-an
 
 Configuration Option | Description | Default Value
 --- | --- | ---
-`cacheName` | Sets the name of the cache. | The canonical class name of the injected class.
-`keyClass` | Sets the class of the cache keys. | _Object.class_
-`valueClass` | Sets the class of the cache values. | _Object.class_
-`statisticsEnabled` | Enables or disables statistics. | _false_
-`managementEnabled` | Enables or disables JMX management. | _false_
-`readThrough` | Enables or disables cache read through. If set to true, a _CacheLoader_ factory class must be specified. | _false_
-`writeThrough` | Enables or disables cache write through. If set to true, a _CacheWriter_ factory class must be specified. | _false_
-`cacheLoaderFactoryClass` | Sets the _CacheLoader_ factory class to be attached to the cache. | _Object.class_
-`cacheWriterFactoryClass` | Sets the _CacheWriter_ factory class to be attached to the cache. | _Object.class_
-`expiryPolicyFactoryClass` | Sets the _ExpiryPolicy_ factory class to be attached to the cache. | _Object.class_
+`String cacheName` | Sets the name of the cache. | The canonical name of the class receiving the injected cache.
+`Class keyClass` | Sets the class of the cache keys. | _Object.class_
+`Class valueClass` | Sets the class of the cache values. | _Object.class_
+`boolean statisticsEnabled` | Enables or disables JMX statistics. | _false_
+`boolean managementEnabled` | Enables or disables JMX management. | _false_
+`boolean readThrough` | Enables or disables cache read through. If set to true, a _CacheLoader_ factory class must be specified. | _false_
+`boolean writeThrough` | Enables or disables cache write through. If set to true, a _CacheWriter_ factory class must be specified. | _false_
+`Class cacheLoaderFactoryClass` | Sets the _CacheLoader_ factory class to be attached to the cache. | If not specified, this option is not used.
+`Class cacheWriterFactoryClass` | Sets the _CacheWriter_ factory class to be attached to the cache. | If not specified, this option is not used.
+`Class expiryPolicyFactoryClass` | Sets the _ExpiryPolicy_ factory class to be attached to the cache. | If not specified, this option is not used.
 
 
 
