@@ -15,7 +15,7 @@ JSR107 (JCache) is implemented in Payara by Hazelcast.
 # 3. Using JCache in your Applications
 The following section will detail how to access and use JCache in your code.  
 
-# 3.1 Accessing the JSR107 Caching Provider and Cache Manager
+## 3.1 Accessing the JSR107 Caching Provider and Cache Manager
 To create a Cache, you will need a _CachingProvider_ and _CacheManager_. The embedded Hazelcast member in Payara has a _CachingProvider_ and _CacheManager_ registered to JNDI, so you do not have to create your own. To access them, import the following classes and initialise two variables like so:
 
 ```Java
