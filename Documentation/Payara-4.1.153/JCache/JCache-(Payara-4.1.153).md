@@ -6,6 +6,8 @@
     * [3.1.1 Using Annotations](#311-using-annotations)
   * [3.2 Creating a Cache using Injection](#32-creating-a-cache-using-injection)
     * [3.2.1 Creating a custom Cache using Injection](#321-creating-a-custom-cache-using-injection)
+* [4. Appendices](#4-appendices)
+  * [4.1 NamedCache Annotation](#41-namedcache-annotation)
 
 
 # 1. Overview
@@ -75,11 +77,11 @@ import javax.cache.Cache;
 Cache cache;
 ```
 
-The full array of parameters can be seen in the [Named Cache](#41-named-cache-annotation) section of the [appendices](#4-appendices).
+The full array of parameters can be seen in the [NamedCache](#41-namedcache-annotation) section of the [appendices](#4-appendices).
 
 # 4. Appendices
 
-## 4.1 Named Cache Annotation
+## 4.1 NamedCache Annotation
 
 Configuration Option | Description | Default Value
 --- | --- | ---
