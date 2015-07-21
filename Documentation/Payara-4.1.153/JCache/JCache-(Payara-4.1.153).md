@@ -58,7 +58,7 @@ Cache cache;
 
 The name of this cache will be the canonical name of the class it is created in, e.g. `fish.payara.jcache.JCacheTest`.
 
-### 3.2.1 Create a custom Cache using Injection
+### 3.2.1 Creating a custom Cache using Injection
 You can determine the name and other attributes of a cache created through injection using the `@NamedCache` annotation.
 
 You can specify the desired custom values as a comma separated list of parameters of the `NamedCache` annotation when creating a cache.
