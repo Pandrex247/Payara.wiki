@@ -4,6 +4,8 @@
 * [3. Using JCache in your Applications](#3-using-jcache-in-your-applications)
   * [3.1 Accessing the JSR107 Caching Provider and Cache Manager](#31-accessing-the-jsr107-caching-provider-and-cache-manager)
     * [3.1.1 Using Annotations](#311-using-annotations)
+  * [3.2 Creating a Cache using Injection](#32-creating-a-cache-using-injection)
+    * [3.2.1 Creating a custom Cache using Injection](#321-creating-a-custom-cache-using-injection)
 
 
 # 1. Overview
@@ -73,7 +75,7 @@ import javax.cache.Cache;
 Cache cache;
 ```
 
-The full array of parameters can be seen in the [Named Cache](#41-named-cache-annotation) section of the [appendix](#4-appendix).
+The full array of parameters can be seen in the [Named Cache](#41-named-cache-annotation) section of the [appendices](#4-appendices).
 
 # 4. Appendices
 
