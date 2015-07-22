@@ -6,6 +6,7 @@
     * [3.1.1 Using Annotations](#311-using-annotations)
   * [3.2 Creating a Cache using Injection](#32-creating-a-cache-using-injection)
     * [3.2.1 Creating a custom Cache using Injection](#321-creating-a-custom-cache-using-injection)
+  * [3.3 Using JCache Annotations](#33-using-jcache-annotations)
 * [4. Appendices](#4-appendices)
   * [4.1 NamedCache Annotation](#41-namedcache-annotation)
 
@@ -79,6 +80,16 @@ Cache cache;
 
 The full array of parameters can be seen in the [NamedCache](#41-namedcache-annotation) section of the [appendices](#4-appendices).
 
+## 3.3 Using JCache Annotations
+Payara has the necessary interceptors implemented for allowing the full set of JCache annotations to be used.
+
+The JCache annotations are as follows:
+
+* @CachePut - Puts the specified key and value in the cache
+* @CacheRemove - Removes the specified key and value from the cache.
+* @CacheResult - Retrieves the value associated with the specified key.
+* @CacheRemoveAll - Removes all keys and values from the cache.
+
 # 4. Appendices
 
 ## 4.1 NamedCache Annotation
@@ -92,9 +103,9 @@ Configuration Option | Description | Default Value
 `boolean managementEnabled` | Enables or disables JMX management. | _false_
 `boolean readThrough` | Enables or disables cache read through. If set to true, a _CacheLoader_ factory class must be specified. | _false_
 `boolean writeThrough` | Enables or disables cache write through. If set to true, a _CacheWriter_ factory class must be specified. | _false_
-`Class cacheLoaderFactoryClass` | Sets the _CacheLoader_ factory class to be attached to the cache. | If not specified, this option is not used.
-`Class cacheWriterFactoryClass` | Sets the _CacheWriter_ factory class to be attached to the cache. | If not specified, this option is not used.
-`Class expiryPolicyFactoryClass` | Sets the _ExpiryPolicy_ factory class to be attached to the cache. | If not specified, this option is not used.
+`Class cacheLoaderFactoryClass` | Sets the [CacheLoader](https://ignite.incubator.apache.org/jcache/1.0.0/javadoc/javax/cache/integration/CacheLoader.html) factory class to be attached to the cache. | If not specified, this option is not used.
+`Class cacheWriterFactoryClass` | Sets the [CacheWriter](https://ignite.incubator.apache.org/jcache/1.0.0/javadoc/javax/cache/integration/CacheWriter.html) factory class to be attached to the cache. | If not specified, this option is not used.
+`Class expiryPolicyFactoryClass` | Sets the [ExpiryPolicy](https://ignite.incubator.apache.org/jcache/1.0.0/javadoc/javax/cache/expiry/ExpiryPolicy.html) factory class to be attached to the cache. | If not specified, this option is not used.
 
 
 

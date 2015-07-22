@@ -4,6 +4,7 @@
 * [3. Using JCache in your Applications](#3-using-jcache-in-your-applications)
   * [3.1 Accessing the JSR107 Caching Provider and Cache Manager](#31-accessing-the-jsr107-caching-provider-and-cache-manager)
     * [3.1.1 Using Annotations](#311-using-annotations)
+  * [3.2 Using JCache Annotations](#32-using-jcache-annotations)
 
 
 # 1. Overview
@@ -41,4 +42,12 @@ CacheManager manager;
 CachingProvider provider;
 ```
 
+## 3.2 Using JCache Annotations
+Payara has the necessary interceptors implemented for allowing the full set of JCache annotations to be used.
 
+The JCache annotations are as follows:
+
+* @CachePut - Puts the specified key and value in the cache
+* @CacheRemove - Removes the specified key and value from the cache.
+* @CacheResult - Retrieves the value associated with the specified key.
+* @CacheRemoveAll - Removes all keys and values from the cache.
