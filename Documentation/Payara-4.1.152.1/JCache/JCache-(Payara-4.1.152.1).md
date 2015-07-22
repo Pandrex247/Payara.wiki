@@ -47,7 +47,7 @@ Payara has the necessary interceptors implemented for allowing the full set of J
 
 The JCache annotations are as follows:
 
-* @CachePut - Puts the specified key and value in the cache
+* @CachePut - Puts the specified key and value in the cache.
 * @CacheRemove - Removes the specified key and value from the cache.
 * @CacheResult - Retrieves the value associated with the specified key.
 * @CacheRemoveAll - Removes all keys and values from the cache.
