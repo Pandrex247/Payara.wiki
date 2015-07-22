@@ -3,7 +3,7 @@
 * [2. Documentation Conventions](#2-documentation-conventions)
 * [3. Using JCache in your Applications](#3-using-jcache-in-your-applications)
   * [3.1 Accessing the JSR107 Caching Provider and Cache Manager](#31-accessing-the-jsr107-caching-provider-and-cache-manager)
-    * [3.1.1 Using Annotations](#311-using-annotations)
+    * [3.1.1 Using Injection](#311-using-injection)
   * [3.2 Creating a Cache using Injection](#32-creating-a-cache-using-injection)
     * [3.2.1 Creating a custom Cache using Injection](#321-creating-a-custom-cache-using-injection)
   * [3.3 Using JCache Annotations](#33-using-jcache-annotations)
@@ -21,7 +21,7 @@ JSR107 (JCache) is implemented in Payara by Hazelcast.
 The following section will detail how to access and use JCache in your code.  
 
 ## 3.1 Accessing the JSR107 Caching Provider and Cache Manager
-To create a Cache, you will need a _CachingProvider_ and _CacheManager_. The embedded Hazelcast member in Payara has a _CachingProvider_ and _CacheManager_ registered to JNDI, so you do not have to create your own. To access them, import the following classes and initialise two variables like so:
+To create a [Cache](https://ignite.incubator.apache.org/jcache/1.0.0/javadoc/javax/cache/Cache.html), you will need a [CachingProvider](https://ignite.incubator.apache.org/jcache/1.0.0/javadoc/javax/cache/spi/CachingProvider.html) and [CacheManager](https://ignite.incubator.apache.org/jcache/1.0.0/javadoc/javax/cache/CacheManager.html). The embedded Hazelcast member in Payara has a [CachingProvider](https://ignite.incubator.apache.org/jcache/1.0.0/javadoc/javax/cache/spi/CachingProvider.html) and [CacheManager](https://ignite.incubator.apache.org/jcache/1.0.0/javadoc/javax/cache/CacheManager.html) registered to JNDI, so you do not have to create your own. To access them, import the following classes and initialise two variables like so:
 
 ```Java
 import javax.cache.spi.CachingProvider;
@@ -32,8 +32,8 @@ CachingProvider provider = (CachingProvider) ctx.lookup("payara/CachingProvider"
 CacheManager manager = (CacheManager) ctx.lookup("payara/CacheManager");
 ```
 
-### 3.1.1 Using Annotations
-You can also use Java annotations to access and use the _CachingProvider_ and _CacheManager_ embedded in Payara. Inject them into your application with CDI (note, your war or jar must be an implicit or explicit bean archive i.e. contains a CDI Bean with a bean defining annotation, an EJB Session Bean or a beans.xml file):
+### 3.1.1 Using Injection
+You can also use injection to access and use the [CachingProvider](https://ignite.incubator.apache.org/jcache/1.0.0/javadoc/javax/cache/spi/CachingProvider.html) and [CacheManager](https://ignite.incubator.apache.org/jcache/1.0.0/javadoc/javax/cache/CacheManager.html) embedded in Payara. Inject them into your application like so (note, your war or jar must be an implicit or explicit bean archive i.e. contains a CDI Bean with a bean defining annotation, an EJB Session Bean or a beans.xml file):
 
 ```Java
 import javax.cache.CacheManager;
@@ -47,7 +47,7 @@ CachingProvider provider;
 ```
 
 ## 3.2 Creating a Cache using Injection
-You can create a cache using either the `getCache` method of a Cache Manager, or using injection. Creating the cache with injection uses the Caching Provider and Cache Manager described above.
+You can create a cache using either the [`getCache`](https://ignite.incubator.apache.org/jcache/1.0.0/javadoc/javax/cache/CacheManager.html#getCache%28java.lang.String,%20java.lang.Class,%20java.lang.Class%29) method of a [CacheManager](https://ignite.incubator.apache.org/jcache/1.0.0/javadoc/javax/cache/CacheManager.html), or using injection. Creating the cache with injection uses the Caching Provider and Cache Manager described above.
 
 Creating a cache with injection can be done like so:
 
@@ -85,10 +85,13 @@ Payara has the necessary interceptors implemented for allowing the full set of J
 
 The JCache annotations are as follows:
 
-* @CachePut - Puts the specified key and value in the cache.
-* @CacheRemove - Removes the specified key and value from the cache.
-* @CacheResult - Retrieves the value associated with the specified key.
-* @CacheRemoveAll - Removes all keys and values from the cache.
+* [@CachePut](https://ignite.incubator.apache.org/jcache/1.0.0/javadoc/javax/cache/annotation/CachePut.html) - Puts the specified key and value in the cache.
+* [@CacheRemove](https://ignite.incubator.apache.org/jcache/1.0.0/javadoc/javax/cache/annotation/CacheRemove.html) - Removes the specified key and value from the cache.
+* [@CacheResult](https://ignite.incubator.apache.org/jcache/1.0.0/javadoc/javax/cache/annotation/CacheResult.html) - Retrieves the value associated with the specified key.
+* [@CacheRemoveAll](https://ignite.incubator.apache.org/jcache/1.0.0/javadoc/javax/cache/annotation/CacheRemoveAll.html) - Removes all keys and values from the cache.
+* [@CacheDefaults](https://ignite.incubator.apache.org/jcache/1.0.0/javadoc/javax/cache/annotation/CacheDefaults.html) - Allows the configuration of defaults for CacheResult, CachePut, CacheRemove, and CacheRemoveAll at the class level.
+* [@CacheKey](https://ignite.incubator.apache.org/jcache/1.0.0/javadoc/javax/cache/annotation/CacheKey.html) - Marks a method parameter as the key of a cache.
+* [@CacheValue](https://ignite.incubator.apache.org/jcache/1.0.0/javadoc/javax/cache/annotation/CacheValue.html) - Marks a method parameter as the value of a cache key.
 
 # 4. Appendices
 
