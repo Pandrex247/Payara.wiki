@@ -9,9 +9,7 @@ Click on any of the page links below or in the sidebar to navigate through the d
 
 For the documentation pertaining to previous releases of Payara Server, see [here](Previous-Releases).
 
-## Current Release
-
-### Payara 4.1.152.1
+## Current Release (4.1.152.1)
 * [Patch Notes](Patch-Notes-(Payara-4.1.152.1))
 * [Hazelcast](Hazelcast-(Payara-4.1.152.1))
 * [JBatch](JBatch-(Payara-4.1.152.1))  
