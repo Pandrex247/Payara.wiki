@@ -10,7 +10,7 @@ We have also added a separate Payara domain template, which has a few optimisati
 * Added the JVM option to reject client initiated TLS renegotiation
 
 # Updated Modules
-* This section details the modules that have been updated since the last release (4.1.151).
+This section details the modules that have been updated since the last release (4.1.151).
 * Hazelcast 3.4.2
 * EclipseLink 2.6 (Payara Patched)
 * Weld 2.10.SP1
@@ -46,7 +46,6 @@ This section details the GitHub issues marked as enhancements that have been imp
 
 # Fixed Issues
 This section details the GitHub issues marked as bugs that have been fixed for this release.
-
 * 138 – Verify Symbolic link checking in Payara
 * 139 – Fix exception handling code in com.sun.enterprise.util.io.FileUtils.java
 * 191 – Payara Embedded Web Profile does not contain Hazelcast

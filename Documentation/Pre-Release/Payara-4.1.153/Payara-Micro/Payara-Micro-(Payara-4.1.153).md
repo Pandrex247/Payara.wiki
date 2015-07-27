@@ -58,10 +58,28 @@ import fish.payara.micro.BootstrapException;
 import fish.payara.micro.PayaraMicro;
 ```
 
-You can then start an instance by calling the `getInstance()` and `bootstrap()` methods from the PayaraMicro class. 
+You can then start an instance with default settings by calling the `bootstrap()` method from the PayaraMicro class. 
 This initialisation will throw a _BootstrapException_ exception, so you will need to surround it with a try-catch, or have the parent method throw the exception.
 
 A simple example is as follows:
+
+```Java
+import fish.payara.micro.BootstrapException;
+import fish.payara.micro.PayaraMicro;
+
+public class EmbeddedPayara 
+{ 
+    public static void main(String[] args) throws BootstrapException
+    {   
+        PayaraMicro.bootStrap();
+    }    
+}
+```
+
+
+
+To start an instance with non-default settings (configuration changes or deploying applications upon startup), you have to call the `getInstance()` method before using `bootstrap()`. 
+The use of this method does not exclude you from using the default settings however; calling the `bootstrap()` method on its own (as shown in the example above) is functionally equivalent to calling the `bootstrap()` method directly after the `getInstance()` method, such as in the example below:
 
 ```Java
 import fish.payara.micro.BootstrapException;
@@ -414,7 +432,7 @@ Method | Description | Default Value | Command Line Equivalent
 This section details the methods required for setting up Payara Micro instances.
 
 Method | Description
-`void bootStrap() throws BootstrapException` | Checks the supplied configuration parameters and starts a Payara Micro instance.
+`PayaraMicroRuntime bootStrap() throws BootstrapException` | Checks the supplied configuration parameters and starts a Payara Micro instance.
 `PayaraMicro getInstance()` | Obtains the static singleton instance of the Payara Micro server. If one does not exist, one will be created and returned.
 `PayaraMicro getInstance(boolean create)` | Obtains the static singleton instance of the Payara Micro server. If one does not exist and `create` is set to true, one will be created and returned, otherwise returns _null_.
 `void shutdown() throws BootstrapException` | Stops and shuts down the Payara Micro instance.
