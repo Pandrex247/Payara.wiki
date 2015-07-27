@@ -16,6 +16,7 @@ This page covers how to use the JCache functionality in Payara 4.1.153.
 JSR107 (JCache) is implemented in Payara by Hazelcast.
 
 # 2. Documentation Conventions
+Any paths listed throughout the documentation will use the Unix/Linux file path structure (forward slashes).
 
 # 3. Using JCache in your Applications
 The following section will detail how to access and use JCache in your code.  
