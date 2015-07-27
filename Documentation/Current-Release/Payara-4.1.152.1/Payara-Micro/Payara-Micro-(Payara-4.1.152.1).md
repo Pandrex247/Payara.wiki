@@ -164,7 +164,7 @@ public class EmbeddedPayara
 You **cannot**, however, configure an instance any further once it has been started (with the `bootstrap()` method).
 
 ### 4.2.1 Deploying Multiple Applications Programmatically
-Similar to when deploying multple applications from the command line, you must use call the `addDeployment` or `addDeploymentFile` method for each application you wish to deploy.
+Similar to when deploying multiple applications from the command line, you must use call the `addDeployment` or `addDeploymentFile` method for each application you wish to deploy.
 
 For example, to deploy three applications:
 

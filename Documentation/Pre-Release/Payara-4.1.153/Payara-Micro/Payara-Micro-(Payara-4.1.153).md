@@ -180,10 +180,8 @@ public class EmbeddedPayara
 }
 ```
 
-You **cannot**, however, configure an instance any further once it has been started (with the `bootstrap()` method).
-
 ### 4.2.1 Deploying Multiple Applications Programmatically
-Similar to when deploying multple applications from the command line, you must use call the `addDeployment` or `addDeploymentFile` method for each application you wish to deploy.
+Similar to when deploying multiple applications from the command line, you must use call the `addDeployment` or `addDeploymentFile` method for each application you wish to deploy.
 
 For example, to deploy three applications:
 
@@ -251,8 +249,6 @@ There are various methods available for configuring a Payara Micro instance prog
 The configuration methods available to you should be detected by your IDE, allowing you to view them using the auto-complete feature common to most popular IDEs. Alternatively, you can consult the [Payara Micro Configuration Methods](#1021-payara-micro-configuration-methods) section in the [Appendices](#10-appendices).
 
 As noted before, in the [Deploying an Application Programmatically](#42-deploying-an-application-programmatically) section, you can either call the desired configuration commands on one line during instance initialisation, or on separate lines after creating a `PayaraMicro` variable.
-
-As also noted in the same section: you **cannot** configure an instance any further once it has been bootstrapped.
 
 As an example of configuring an instance to use a different HTTP and Cluster start port on one line, see here:
 
