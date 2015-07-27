@@ -2,6 +2,6 @@
 
 [**Current Release**](Documentation#current-release)  
 
-[**Pre-Release**](Documentation#prerelease)
+[**Pre-Release**](Documentation#pre-release)
 
 [**Previous Releases**](Previous-Releases)
