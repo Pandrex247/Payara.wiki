@@ -178,7 +178,7 @@ public class EmbeddedPayara
     {
         PayaraMicro micro = PayaraMicro.getInstance();
         
-        micro.addDeployment("/home/user/example.war);
+        micro.addDeployment("/home/user/example.war");
         micro.addDeployment("/home/user/test.war");
         micro.addDeployment("/home/user/three.war");
         

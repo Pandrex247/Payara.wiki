@@ -4,11 +4,13 @@
 * [3. Starting an Instance](#3-starting-an-instance)
   * [3.1 Starting an Instance from the Command Line](#31-starting-an-instance-from-the-command-line)
   * [3.2 Starting an Instance Programmatically](#32-starting-an-instance-programmatically)
-* [4. Deploying an Application](#4-deploying-an-application)
+* [4. Deploying Applications](#4-deploying-applications)
   * [4.1 Deploying an Application from the Command Line](#41-deploying-an-application-from-the-command-line)
     * [4.1.1 Deploying Multiple Applications from the Command Line](#411-deploying-multiple-applications-from-the-command-line)
-  * [4.2 Deploying an Application Programmatically](#42-deploying-an-application-programmatically)
-    * [4.2.1 Deploying Multiple Applications Programmatically](#421-deploying-multiple-applications-programmatically)
+  * [4.2 Deploying Applications Programmatically](#42-deploying-applications-programmatically)
+    * [4.2.1 Deploying an Application during Bootstrap](#421-deploying-an-application-programmatically-during-bootstrap)
+      * [4.2.1.1 Deploying Multiple Applications Programmatically during Bootstrap](#4211-deploying-multiple-applications-programmatically-during-bootstrap)
+    * [4.2.2 Deploying an Application Programmatically to Bootstrapped Instances](#422-deploying-an-application-programmatically-to-bootstrapped-instances)
 * [5. Configuring an Instance](#5-configuring-an-instance)
   * [5.1 Configuring an Instance from the Command Line](#51-configuring-an-instance-from-the-command-line)
   * [5.2 Configuring an Instance Programmatically](#52-configuring-an-instance-programmatically)
@@ -76,10 +78,8 @@ public class EmbeddedPayara
 }
 ```
 
-
-
-To start an instance with non-default settings (configuration changes or deploying applications upon startup), you have to call the `getInstance()` method before using `bootstrap()`. 
-The use of this method does not exclude you from using the default settings however; calling the `bootstrap()` method on its own (as shown in the example above) is functionally equivalent to calling the `bootstrap()` method directly after the `getInstance()` method, such as in the example below:
+To start an instance with non-default settings (configuration changes or deploying applications upon startup), you have to call the `getInstance()` method before using `bootstrap()`. More details on this can be found in the [Configuring an Instance](#52-configuring-an-instance-programmatically) section.
+The use of the `getInstance()` method does not exclude you from using the default settings however; calling the `bootstrap()` method on its own (as shown in the example above) is functionally equivalent to calling the `bootstrap()` method directly after the `getInstance()` method, such as in the example below:
 
 ```Java
 import fish.payara.micro.BootstrapException;
@@ -94,8 +94,24 @@ public class EmbeddedPayara
 }
 ```
 
-# 4. Deploying an Application
-This section details how to deploy an application.
+The `bootStrap()` method returns a `PayaraMicroRuntime` object instance, which is comes with various methods that afford you control over the instance and its cluster after you have bootstrapped it. To take advantage of this, you have to initialise a `PayaraMicroRuntime` object from the `bootStrap` method, like so:
+
+```Java
+import fish.payara.micro.BootstrapException;
+import fish.payara.micro.PayaraMicro;
+import fish.payara.micro.PayaraMicroRuntime;
+
+public class EmbeddedPayara 
+{ 
+    public static void main(String[] args) throws BootstrapException
+    {   
+        PayaraMicroRuntime instance = PayaraMicro.bootStrap();
+    }    
+}
+```
+
+# 4. Deploying Applications
+This section details how to deploy applications.
 
 ## 4.1 Deploying an Application from the Command Line
 As noted in [section 3.1](#31-starting-an-instance-from-the-command-line), all Payara Micro actions are run for the Payara Micro JAR, all in one command; it is not possible to start an instance with one command, and deploy an application to it with another.
@@ -128,8 +144,11 @@ Alternatively, you can use the `--deploymentDir` option. This option specifies a
 java -jar payara-micro.jar --deploymentDir /home/user/deployments
 ```
 
-## 4.2 Deploying an Application Programmatically
-There are two methods you can use to deploy an application: `addDeployment(String pathToWar)`, and `addDeploymentFile(File file)`.
+## 4.2 Deploying Applications Programmatically
+This section details deploying applications from within your code.
+
+### 4.2.1 Deploying an Application Programmatically during Bootstrap
+There are two methods you can use to deploy an application during the bootstrapping process: `addDeployment(String pathToWar)`, and `addDeploymentFile(File file)`.
 
 The first, `addDeployment(String pathToWar)`, accepts a String that points to the path of the file to be deployed. For example:
 
@@ -180,7 +199,7 @@ public class EmbeddedPayara
 }
 ```
 
-### 4.2.1 Deploying Multiple Applications Programmatically
+#### 4.2.1.1 Deploying Multiple Applications Programmatically during Bootstrap
 Similar to when deploying multiple applications from the command line, you must use call the `addDeployment` or `addDeploymentFile` method for each application you wish to deploy.
 
 For example, to deploy three applications:
@@ -195,7 +214,7 @@ public class EmbeddedPayara
     {
         PayaraMicro micro = PayaraMicro.getInstance();
         
-        micro.addDeployment("/home/user/example.war);
+        micro.addDeployment("/home/user/example.war");
         micro.addDeployment("/home/user/test.war");
         micro.addDeployment("/home/user/three.war");
         
@@ -223,6 +242,59 @@ public class EmbeddedPayara
 }
 ```
 
+### 4.2.2 Deploying an Application Programmatically to a Bootstrapped Instance
+There are two methods available for deploying an application to a bootstrapped instance: `deploy(File war)` and `deploy(String name, InputStream is)`.
+
+The first works in the same way as the `addDeploymentFile` method described in [section 4.2.1](#421-deploying-an-application-programmatically-during-bootstrap).
+
+```Java
+import fish.payara.micro.BootstrapException;
+import fish.payara.micro.PayaraMicro;
+import fish.payara.micro.PayaraMicroRuntime;
+import java.io.File;
+
+public class EmbeddedPayara 
+{
+    public static void main(String[] args) throws BootstrapException 
+    {
+        File war = new File("/home/user/deployments/");
+        PayaraMicroRuntime instance = PayaraMicro.bootstrap();
+        instance.deploy(war);
+    }
+}
+```
+
+The second method allows you to deplor WARs from an InputStream:
+
+```Java
+import fish.payara.micro.PayaraMicro;
+import fish.payara.micro.BootstrapException;
+import fish.payara.micro.PayaraMicroRuntime;
+import java.io.FileInputStream;
+import java.io.IOException;
+import java.io.InputStream;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+
+public class EmbeddedPayara 
+{
+    public static void main(String[] args) throws BootstrapException 
+    {
+        PayaraMicroRuntime instance = PayaraMicro.bootstrap();
+        
+        try (InputStream is = new FileInputStream("/home/user/test.war"))
+        {        
+            instance.deploy("test", is);
+        }
+        
+        catch (IOException ex)
+        {
+            Logger.getLogger(EmbeddedPayara.class.getName()).log(Level.SEVERE, null, ex);
+        }
+    }
+}
+```
+
 # 5. Configuring an Instance
 This section details how to configure a Payara Micro instance.
 
@@ -244,11 +316,11 @@ java -jar payara-micro.jar --port 2468
 ```
 
 ## 5.2 Configuring an Instance Programmatically
-There are various methods available for configuring a Payara Micro instance programmatically.
+There are various methods available for configuring a Payara Micro instance programmatically. You can only configure an instance before it is bootstrapped however.
 
 The configuration methods available to you should be detected by your IDE, allowing you to view them using the auto-complete feature common to most popular IDEs. Alternatively, you can consult the [Payara Micro Configuration Methods](#1021-payara-micro-configuration-methods) section in the [Appendices](#10-appendices).
 
-As noted before, in the [Deploying an Application Programmatically](#42-deploying-an-application-programmatically) section, you can either call the desired configuration commands on one line during instance initialisation, or on separate lines after creating a `PayaraMicro` variable.
+As noted before, in the [Deploying an Application Programmatically](#421-deploying-an-application-programmatically-during-bootstrap) section, you can either call the desired configuration commands on one line during instance initialisation, or on separate lines after creating a `PayaraMicro` variable.
 
 As an example of configuring an instance to use a different HTTP and Cluster start port on one line, see here:
 
@@ -401,15 +473,15 @@ This section details the instance configuration methods of the Payara Micro API.
 Configuration Operand | Description | Get Method | Set Method | Default Value | Command Line Equivalent
 --- | --- | --- | --- | --- | ---
 Alternate Domain XML | Gets or sets the domain.xml used to override the default server configuration. | `File getAlternateDomainXML()` | ` PayaraMicro setAlternateDomainXML(File alternateDomainXML)` | `null` | `--domainConfig`
-Cluster Multicast Group | Gets or sets the cluster multicast group for the instance. | `String getClusterMulticastGroup()` | `Payara Micro setClusterMulticastGroup(String hzMulticastGroup)` | `null` (Default value of 224.2.2.4 set in default domain.xml is not read into instance variable) | `--mcAddress`
-Cluster Port | Gets or sets the multicast cluster port. | `int getClusterPort()` | `Payara Micro setClusterPort(int hzPort)` | -2147483648 (MIN_VALUE) (Default value of 2904 set in default domain.xml is not read into instance variable) | `--mcPort`
-Cluster Start Port | Gets or sets the start port number for the Payara Micro instance to listen on for cluster communications. | `int getClusterStartPort()` | `Payara Micro setClusterStartPort(int hzStartPort)` | -2147483648 (MIN_VALUE) (Default value of 5900 set in default configuration files is not read into instance variable) | `--startPort`
-Deployment Directory | Gets or sets the directory to be scanned for archives to deploy. | `File getDeploymentDir()` | `Payara Micro setDeploymentDir(File deploymentRoot)` | `null` | `--deploymentDir`
-HTTP Port | Gets or sets the HTTP port for the instance to bind to. | `int getHttpPort()` | `Payara Micro setHttpPort(int httpPort)` | -2147483648 (MIN_VALUE) (Default value of 8080 set in default domain.xml is not read into instance variable) | `--port`
+Cluster Multicast Group | Gets or sets the cluster multicast group for the instance. | `String getClusterMulticastGroup()` | `PayaraMicro setClusterMulticastGroup(String hzMulticastGroup)` | `null` (Default value of 224.2.2.4 set in default domain.xml is not read into instance variable) | `--mcAddress`
+Cluster Port | Gets or sets the multicast cluster port. | `int getClusterPort()` | `PayaraMicro setClusterPort(int hzPort)` | -2147483648 (MIN_VALUE) (Default value of 2904 set in default domain.xml is not read into instance variable) | `--mcPort`
+Cluster Start Port | Gets or sets the start port number for the Payara Micro instance to listen on for cluster communications. | `int getClusterStartPort()` | `PayaraMicro setClusterStartPort(int hzStartPort)` | -2147483648 (MIN_VALUE) (Default value of 5900 set in default configuration files is not read into instance variable) | `--startPort`
+Deployment Directory | Gets or sets the directory to be scanned for archives to deploy. | `File getDeploymentDir()` | `PayaraMicro setDeploymentDir(File deploymentRoot)` | `null` | `--deploymentDir`
+HTTP Port | Gets or sets the HTTP port for the instance to bind to. | `int getHttpPort()` | `PayaraMicro setHttpPort(int httpPort)` | -2147483648 (MIN_VALUE) (Default value of 8080 set in default domain.xml is not read into instance variable) | `--port`
 Instance Name | Gets or sets the name of the instance. | `String getInstanceName()` | `PayaraMicro setInstanceName(String instanceName)` | Generated Universally Unique Identifier. | `--name`
-Maximum HTTP Threads | Gets or sets the maximum number of threads in the HTTP thread pool. | `int getMaxHttpThreads()` | `Payara Micro setMaxHttpThreads(int maxHttpThreads)` | -2147483648 (MIN_VALUE) (Default value of 10 set in default domain.xml is not read into instance variable) | `--maxHttpThreads`
-Minimum HTTP Threads | Gets or sets the minimum number of threads in the HTTP thread pool. | `int getMinHttpThreads()` | `Payara Micro setMinHttpThreads(int minHttpThreads)` | -2147483648 (MIN_VALUE) (Default value of 10 set in default domain.xml is not read into instance variable) | `--minHttpThreads`
-Root Directory | Gets or sets the root configuartion directory. | `File getRootDir()` | `Payara Micro setRootDir(File rootDir)` | `null` | `--rootDir`
+Maximum HTTP Threads | Gets or sets the maximum number of threads in the HTTP thread pool. | `int getMaxHttpThreads()` | `PayaraMicro setMaxHttpThreads(int maxHttpThreads)` | -2147483648 (MIN_VALUE) (Default value of 10 set in default domain.xml is not read into instance variable) | `--maxHttpThreads`
+Minimum HTTP Threads | Gets or sets the minimum number of threads in the HTTP thread pool. | `int getMinHttpThreads()` | `PayaraMicro setMinHttpThreads(int minHttpThreads)` | -2147483648 (MIN_VALUE) (Default value of 10 set in default domain.xml is not read into instance variable) | `--minHttpThreads`
+Root Directory | Gets or sets the root configuartion directory. | `File getRootDir()` | `PayaraMicro setRootDir(File rootDir)` | `null` | `--rootDir`
 HTTPS Port | Gets or sets the HTTPS port for the instance to bind to. A HTTPS port is not bound unless this value is manually set. | `int getSslPort()` | `PayaraMicro setSslPort(int sslPort)` | -2147483648 (MIN_VALUE) (Default value of 8443 set in default domain.xml is not read into instance variable) | `--sslPort`
 No Clustering | Gets or sets whether clustering is enabled or disabled for an instance. | `boolean isNoCluster()` | `PayaraMicro setNoCluster(boolean noCluster)` | _false_ | 
 
