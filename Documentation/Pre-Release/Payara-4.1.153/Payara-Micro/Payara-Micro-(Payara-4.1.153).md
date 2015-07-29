@@ -628,6 +628,7 @@ This section details the methods required for setting up Payara Micro instances.
 
 ##### 13.2.2.2.1 PayaraMicro.class Methods
 Method | Description
+--- | ---
 `PayaraMicroRuntime bootStrap() throws BootstrapException` | Checks the supplied configuration parameters and starts a Payara Micro instance.
 `PayaraMicro getInstance()` | Obtains the static singleton instance of the Payara Micro server. If one does not exist, one will be created and returned.
 `PayaraMicro getInstance(boolean create)` | Obtains the static singleton instance of the Payara Micro server. If one does not exist and `create` is set to true, one will be created and returned, otherwise returns _null_.
@@ -635,12 +636,14 @@ Method | Description
 
 ##### 13.2.2.2.2 PayaraMicroRuntime.class Methods
 Method | Description
+--- | ---
 `void shutdown() throws BootstrapException` | Stops and shuts down the Payara Micro instance.
 
 #### 13.2.2.3 CDI Methods
 This section details the methods used for firing CDI Events across running instances.
 
 Method | Description
+--- | ---
 `void addCDIEventListener(CDIEventListener listener)` | Adds a CDI Event Listener.
 `void addCDIEventListener(CDIEventListener listener)` | Removes a CDI Event Listener.
 `addClusterListener(PayaraClusterListener listener)` | Adds a Cluster Listener.
@@ -651,6 +654,7 @@ Method | Description
 This section details the methods used for running _asadmin_ commands or _Callable_ objects on bootstrapped instances.
 
 Method | Description
+--- | ---
 `Map<InstanceDescriptor, Future<ClusterCommandResult>> run (String command, String... args )` | Runs an asadmin command on all members of a Payara Micro Cluster.
 `Map<InstanceDescriptor, Future<ClusterCommandResult>> run (Collection<InstanceDescriptor> members, String command, String... args )` | Runs an asadmin command on specified members of a Payara Micro Cluster.
 `<T extends Serializable> Map<InstanceDescriptor, Future<T>> run (Callable<T> callable)` | Runs a Callable object on all members of a Payara Micro Cluster.
@@ -660,6 +664,7 @@ Method | Description
 This section details the methods used for getting information on running Payara Micro instances. For information on the _Get_ methods of an un-bootstrapped instance, see the [Configuration Methods section](#1321-configuration-methods).
 
 Method | Description
+--- | ---
 `Collection<InstanceDescriptor> getClusteredPayaras()` | Returns a collection of instance descriptors for all the Payara Micros instances in a cluster.
 `Collection<String> getDeployedApplicationNames()` | Returns the names of the deployed applications.
 `String getInstanceName()` | Returns the instance name.
