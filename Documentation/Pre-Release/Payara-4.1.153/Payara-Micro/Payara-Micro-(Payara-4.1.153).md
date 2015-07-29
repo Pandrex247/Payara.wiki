@@ -537,11 +537,24 @@ java -jar payara-micro.jar --port 8080 --autoBindHttp --sslPort 8181 --autoBindS
 Be aware that the auto-bind feature does not currently read port values from domain.xml files; if the `--port` and `--sslPort` options are not used, then the `--autoBindHttp` and `--autoBindSsl` options will assume that the HTTP and HTTPS ports will be at the default values of 8080 and 8181 respectively.
 
 # 10. Running Asadmin Commands on Bootstrapped Instances
+There are two methods available for running asadmin commands, both named `run`.
+
+The first, `run(String command, String... args )`, runs the specified asadmin command on all instances in a runtime's cluster. It returns a `Map<InstanceDescriptor, Future<ClusterCommandResult>>`, as detailed in the [appendices](#13224-run-methods).
+
+The second, `run (Collection<InstanceDescriptor> members, String command, String... args )`, runs the specified asadmin commond on all instances contained in the Collection supplied. It returns a Map of the same type as the other run method. You can use the 
+
+Examples on using the first and second methods can be seen in sections [4.2.2](#422-deploying-an-application-programmatically-to-a-bootstrapped-instance) and [4.2.2.1](#4221-deploying-an-application-to multiple-bootstrapped-instances-programmatically) respectively. The first example shows one way in which you can construct a Collection containing a subset of the running instances in a cluster using the `getClusteredPayara()` method to get the _InstanceDescriptor_ identifiers.
 
 # 11. Running Callable Objects on Bootstrapped Instances
+Like with running asadmin commands, there are two methods available for running Callable objects, both also named `run`.
+
+The two methods also work in a similar way to the two asadmin run methods: the first, `run (Callable<T> callable)`, runs the specified Callable on all instances in a runtime's cluster, and the second, `run (Collection<InstanceDescriptor> members, Callable<T> callable)`, runs the Callable on a subset of the instances in a runtime's cluster.
+Both return a Map with a key/value type of `<InstanceDescriptor, Future<T>>`, with the T being Serializable.
 
 # 12. Firing and Listening for CDI Events
+Payara Micro has the ability to listen for and fire CDI events across the cluster of a PayaraMicroRuntime instance.
 
+You can view the methods associated with CDI Events in the [appendices](#13223-cdi-methods).
 # 13. Appendices
 
 ## 13.1 Payara Micro Command Line Options
