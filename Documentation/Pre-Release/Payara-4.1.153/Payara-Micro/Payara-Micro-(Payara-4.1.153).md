@@ -11,6 +11,7 @@
     * [4.2.1 Deploying an Application during Bootstrap](#421-deploying-an-application-programmatically-during-bootstrap)
       * [4.2.1.1 Deploying Multiple Applications Programmatically during Bootstrap](#4211-deploying-multiple-applications-programmatically-during-bootstrap)
     * [4.2.2 Deploying an Application Programmatically to Bootstrapped Instances](#422-deploying-an-application-programmatically-to-a-bootstrapped-instance)
+      * [4.2.2.1 Deploying an Application to Multiple Bootstrapped Instances Programmatically](#4221-deploying-an-application-to-multiple-bootstrapped-instances-programmatically)
 * [5. Configuring an Instance](#5-configuring-an-instance)
   * [5.1 Configuring an Instance from the Command Line](#51-configuring-an-instance-from-the-command-line)
   * [5.2 Configuring an Instance Programmatically](#52-configuring-an-instance-programmatically)
@@ -306,6 +307,72 @@ public class EmbeddedPayara
     }
 }
 ```
+
+As an alternative to using the two methods above, you can use the `run(Collection<InstanceDescriptor> members, String command, String... args )` method to run the `deploy` asadmin command. To deploy to a single instance, you must create a _members_ Collection only containing a single instance.
+
+As an example of deploying an application to only the local instance with the run command:
+
+```Java
+import fish.payara.micro.PayaraMicro;
+import fish.payara.micro.BootstrapException;
+import fish.payara.micro.PayaraMicroRuntime;
+import fish.payara.micro.services.data.InstanceDescriptor;
+import java.util.ArrayList;
+import java.util.Collection;
+
+public class EmbeddedPayara 
+{
+    public static void main(String[] args) throws BootstrapException 
+    {
+        PayaraMicroRuntime runtime = PayaraMicro.getInstance().setHttpAutoBind(true).bootstrap();
+        
+        // Get a Collection with all running instances in the local runtime's cluster
+        Collection<InstanceDescriptor> allInstances = runtime.getClusteredPayaras();       
+        
+        // Create a Collection to use as a subset
+        Collection<InstanceDescriptor> subset = new ArrayList<>();
+        
+        // Loop through all instances
+        for (InstanceDescriptor instance : allInstances)
+        {
+            // Only add the local instance
+            if (instance == runtime.getLocalDescriptor())
+            {
+                subset.add(instance);
+                break;
+            }
+        }
+
+        // Run the deploy asadmin command on the subset Collection
+        runtime.run(subset, "deploy", "/home/user/test.war");
+    }
+}
+```
+
+### 4.2.2.1 Deploying an Application to Multiple Bootstrapped Instances Programmatically
+As noted to in the [previous section](#422-deploying-an-application-programmatically-to-a-bootstrapped-instance), you can use the `run` method to run the `deploy` asadmin command on one or more clustered instances.
+There are two _run_ methods available for running asadmin commands, one which runs an asadmin command on a subset of instances in a cluster, and another than runs an asadmin command on all instances in a cluster. More detail on these can be found in the [Running Asadmin Commands on Bootstrapped Instances](#10-running-asadmin-commands-on-bootstrapped-instances) section.
+
+As an example of deploying an application to all instances in a cluster:
+
+```Java
+import fish.payara.micro.PayaraMicro;
+import fish.payara.micro.BootstrapException;
+import fish.payara.micro.PayaraMicroRuntime;
+
+public class EmbeddedPayara 
+{
+    public static void main(String[] args) throws BootstrapException 
+    {
+        PayaraMicroRuntime runtime = PayaraMicro.getInstance().setHttpAutoBind(true).bootstrap();
+
+        // Run the deploy asadmin command on all instances in the runtime's cluster
+        runtime.run("deploy", "/home/user/test.war");
+    }
+}
+```
+
+See the [previous section](#422-deploying-an-application-programmatically-to-a-bootstrapped-instance) for an example on using the `run` method on a subset of instances in a cluster.
 
 # 5. Configuring an Instance
 This section details how to configure a Payara Micro instance.
