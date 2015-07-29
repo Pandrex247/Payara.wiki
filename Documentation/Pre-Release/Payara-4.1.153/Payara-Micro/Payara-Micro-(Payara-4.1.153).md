@@ -26,7 +26,14 @@
     * [10.2.1 Configuration Methods](#1021-configuration-methods)
     * [10.2.2 Operation Methods](#1022-operation-methods)
       * [10.2.2.1 Deployment Methods](#10221-deployment-methods)
+        * [10.2.2.1.1 PayaraMicro.class Methods](#102211-payaramicro-class-methods)
+        * [10.2.2.1.2 PayaraMicroRuntime.class Methods](#102212-payaramicroruntime-class-methods)
       * [10.2.2.2 Setup and Shutdown Methods](#10222-setup-and-shutdown-methods)
+        * [10.2.2.2.1 PayaraMicro.class Methods](#102221-payaramicro-class-methods)
+        * [10.2.2.2.2 PayaraMicroRuntime.class Methods](#102222-payaramicroruntime-class-methods)
+      * [10.2.2.3 CDI Methods](#10223-cdi-methods)
+      * [10.2.2.4 Run Methods](#10224-run-methods)
+      * [10.2.2.5 Get Methods](#10225-get-methods)
 
 # 1. Overview
 This page shall cover how to use Payara Micro 4.1.152.1.  
@@ -39,6 +46,8 @@ Any commands listed will be written assuming they are being run from the same di
 Any commands listed will also be written assuming that the system environment variables have been set up to have Java on the system Path.
 
 Any paths listed throughout the documentation will use the Unix/Linux file path structure (forward slashes).
+
+The owning class of an API method will not be explicitly stated unless it is not clear if an instance has been started or not; methods that operate on Payara Micro instances before they have been bootstrapped (instances that have not yet been started) are contained in the `PayaraMicro` class, whereas methods that operate on bootstrapped instances (running instances) are contained within the `PayaraMicroRuntime` class. 
 
 # 3. Starting an Instance
 This section details the very basics of starting an instance.
@@ -539,9 +548,8 @@ Method | Description
 `void shutdown() throws BootstrapException` | Stops and shuts down the Payara Micro instance.
 
 #### 10.2.2.3 CDI Methods
-This section details the methods used for firing CDI Events.
+This section details the methods used for firing CDI Events across running instances.
 
-##### 10.2.2.3.1 PayaraMicroRuntime.class Methods
 Method | Description
 `void addCDIEventListener(CDIEventListener listener)` | Adds a CDI Event Listener.
 `void addCDIEventListener(CDIEventListener listener)` | Removes a CDI Event Listener.
@@ -550,9 +558,8 @@ Method | Description
 `void publishCDIEvent(PayaraClusteredCDIEvent event)` | Publishes a CDI Event.
 
 #### 10.2.2.4 Run Methods
-This section details the methods used for running _asadmin_ commands or _Callable_ objects.
+This section details the methods used for running _asadmin_ commands or _Callable_ objects on bootstrapped instances.
 
-##### 10.2.2.4.1 PayaraMicroRutime.class Methods
 Method | Description
 `Map<InstanceDescriptor, Future<ClusterCommandResult>> run (String command, String... args )` | Runs an asadmin command on all members of a Payara Micro Cluster.
 `Map<InstanceDescriptor, Future<ClusterCommandResult>> run (Collection<InstanceDescriptor> members, String command, String... args )` | Runs an asadmin command on specified members of a Payara Micro Cluster.
@@ -560,7 +567,7 @@ Method | Description
 `<T extends Serializable> Map<InstanceDescriptor, Future<T>> run (Collection<InstanceDescriptor> members, Callable<T> callable)` | Runs a Callable object on specified members of a Payara Micro Cluster.
 
 #### 10.2.2.5 Get Methods
-This section details the methods used for getting information on running Payara Micro instances.
+This section details the methods used for getting information on running Payara Micro instances. For information on the _Get_ methods of an un-bootstrapped instance, see the [Configuration Methods section](#1021-configuration-methods).
 
 Method | Description
 `Collection<InstanceDescriptor> getClusteredPayaras()` | Returns a collection of instance descriptors for all the Payara Micros instances in a cluster.
