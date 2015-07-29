@@ -20,20 +20,23 @@
 * [7. Payara Micro Automatic Clustering](#7-payara-micro-automatic-clustering)
 * [8. Payara Micro and Maven](#8-payara-micro-and-maven)
 * [9. Payara Micro HTTP and HTTPS Auto-Binding](#9-payara-micro-http-and-https-auto-binding)
-* [10. Appendices](#10-appendices)
-  * [10.1 Payara Micro Command Line Options](#101-payara-micro-command-line-options)
-  * [10.2 Payara Micro API](#102-payara-micro-api)
-    * [10.2.1 Configuration Methods](#1021-configuration-methods)
-    * [10.2.2 Operation Methods](#1022-operation-methods)
-      * [10.2.2.1 Deployment Methods](#10221-deployment-methods)
-        * [10.2.2.1.1 PayaraMicro.class Methods](#102211-payaramicro-class-methods)
-        * [10.2.2.1.2 PayaraMicroRuntime.class Methods](#102212-payaramicroruntime-class-methods)
-      * [10.2.2.2 Setup and Shutdown Methods](#10222-setup-and-shutdown-methods)
-        * [10.2.2.2.1 PayaraMicro.class Methods](#102221-payaramicro-class-methods)
-        * [10.2.2.2.2 PayaraMicroRuntime.class Methods](#102222-payaramicroruntime-class-methods)
-      * [10.2.2.3 CDI Methods](#10223-cdi-methods)
-      * [10.2.2.4 Run Methods](#10224-run-methods)
-      * [10.2.2.5 Get Methods](#10225-get-methods)
+* [10. Running Asadmin Commands on Bootstrapped Instances](#10-running-asadmin-commands-on-bootstrapped-instances)
+* [11. Running Callable Objects on Bootstrapped Instances](#11-running-callable-objects-on-bootstrapped-instances)
+* [12. Firing and Listening for CDI Events](#12-firing-and-listening-for-cdi-events)
+* [13. Appendices](#13-appendices)
+  * [13.1 Payara Micro Command Line Options](#131-payara-micro-command-line-options)
+  * [13.2 Payara Micro API](#132-payara-micro-api)
+    * [13.2.1 Configuration Methods](#1321-configuration-methods)
+    * [13.2.2 Operation Methods](#1322-operation-methods)
+      * [13.2.2.1 Deployment Methods](#13221-deployment-methods)
+        * [13.2.2.1.1 PayaraMicro.class Methods](#132211-payaramicro-class-methods)
+        * [13.2.2.1.2 PayaraMicroRuntime.class Methods](#132212-payaramicroruntime-class-methods)
+      * [13.2.2.2 Setup and Shutdown Methods](#13222-setup-and-shutdown-methods)
+        * [13.2.2.2.1 PayaraMicro.class Methods](#132221-payaramicro-class-methods)
+        * [13.2.2.2.2 PayaraMicroRuntime.class Methods](#132222-payaramicroruntime-class-methods)
+      * [13.2.2.3 CDI Methods](#13223-cdi-methods)
+      * [13.2.2.4 Run Methods](#13224-run-methods)
+      * [13.2.2.5 Get Methods](#13225-get-methods)
 
 # 1. Overview
 This page shall cover how to use Payara Micro 4.1.152.1.  
@@ -310,7 +313,7 @@ This section details how to configure a Payara Micro instance.
 ## 5.1 Configuring an Instance from the Command Line
 As described in [section 4.1](#41-deploying-an-application-from-the-command-line), the starting and configuration of an instance has to be done in its entirety on one line.
 
-The options available can be seen by running the JAR with the `--help` option, or by consulting the [Payara Micro Command Line Options](#101-payara-micro-command-line-options) section in the [Appendices](#10-appendices).
+The options available can be seen by running the JAR with the `--help` option, or by consulting the [Payara Micro Command Line Options](#131-payara-micro-command-line-options) section in the [Appendices](#13-appendices).
 
 The general structure of starting, configuring, and deploying an application to an instance is as follows:
 
@@ -327,7 +330,7 @@ java -jar payara-micro.jar --port 2468
 ## 5.2 Configuring an Instance Programmatically
 There are various methods available for configuring a Payara Micro instance programmatically. You can only configure an instance before it is bootstrapped however.
 
-The configuration methods available to you should be detected by your IDE, allowing you to view them using the auto-complete feature common to most popular IDEs. Alternatively, you can consult the [Payara Micro Configuration Methods](#1021-payara-micro-configuration-methods) section in the [Appendices](#10-appendices).
+The configuration methods available to you should be detected by your IDE, allowing you to view them using the auto-complete feature common to most popular IDEs. Alternatively, you can consult the [Payara Micro Configuration Methods](#1321-payara-micro-configuration-methods) section in the [Appendices](#13-appendices).
 
 As noted before, in the [Deploying an Application Programmatically](#421-deploying-an-application-programmatically-during-bootstrap) section, you can either call the desired configuration commands on one line during instance initialisation, or on separate lines after creating a `PayaraMicro` variable.
 
@@ -392,7 +395,7 @@ public class EmbeddedPayara
 }
 ```
 
-The `shutdown()` method of the `PayaraMicroRuntime` class is tied to the object instance, so is used in much the same way:
+The `shutdown()` method of the `PayaraMicroRuntime` class is tied to an instance variable, so is used in much the same way:
 
 ```Java
 import fish.payara.micro.PayaraMicro;
@@ -466,9 +469,15 @@ java -jar payara-micro.jar --port 8080 --autoBindHttp --sslPort 8181 --autoBindS
 
 Be aware that the auto-bind feature does not currently read port values from domain.xml files; if the `--port` and `--sslPort` options are not used, then the `--autoBindHttp` and `--autoBindSsl` options will assume that the HTTP and HTTPS ports will be at the default values of 8080 and 8181 respectively.
 
-# 10. Appendices
+# 10. Running Asadmin Commands on Bootstrapped Instances
 
-## 10.1 Payara Micro Command Line Options
+# 11. Running Callable Objects on Bootstrapped Instances
+
+# 12. Firing and Listening for CDI Events
+
+# 13. Appendices
+
+## 13.1 Payara Micro Command Line Options
 
 Configuration Option | Description | Default Value
 --- | --- | ---
@@ -491,10 +500,10 @@ Configuration Option | Description | Default Value
 `--autoBindRange` | Sets the range for HTTP and HTTPS port auto-binding. | 5
 `--help` | Displays the configuration options and then exits. | If not set, this option is not used.
 
-## 10.2 Payara Micro API
+## 13.2 Payara Micro API
 This section contains documentation on the Payara Micro API.
 
-### 10.2.1 Configuration Methods
+### 13.2.1 Configuration Methods
 This section details the PayaraMicro.class configuration methods that are used during the bootstrap process.
 
 Configuration Operand | Description | Get Method | Set Method | Default Value | Command Line Equivalent
@@ -515,39 +524,39 @@ HTTP Auto-Binding | Enables or Disables auto-binding of the HTTP port for an ins
 HTTPS Auto-Binding | Enables or Disables auto-binding of the HTTPS port for an instance. | `boolean getSslAutoBind()` | `PayaraMicro setSslAutoBind(boolean sslAutoBind)` | _false_ | `--autoBindSsl`
 Auto-Bind Range | Sets the range for HTTP and HTTPS port auto-binding. | `int getAutoBindRange()` | `PayaraMicro setAutoBindRange(int autoBindRange)` | 5 | `--autoBindRange`
 
-### 10.2.2 Operation Methods
+### 13.2.2 Operation Methods
 This section details the other methods of the Payara Micro API that operate Payara Micro instances. `PayaraMicro.class` methods are used during the bootstrap process, whereas `PayaraMicroRuntime.class` methods are used on running instances.
 
-#### 10.2.2.1 Deployment Methods
+#### 13.2.2.1 Deployment Methods
 This section details the methods used for the deployment of applications to Payara Micro instances.
 
-##### 10.2.2.1.1 PayaraMicro.class Methods
+##### 13.2.2.1.1 PayaraMicro.class Methods
 Method | Description | Command Line Equivalent
 --- | --- | --- | ---
 `PayaraMicro addDeployment(String pathToWar)` | Adds the file found at the location of the `pathToWar` parameter to the list of files to be deployed upon starting the instance. | `--deploy`
 `PayaraMicro addDeploymentFile(File file)` | Adds the file associated with the `file` parameter to the list of files to be deployed upon starting the instance. | `--deploy`
 
-##### 10.2.2.1.2 PayaraMicroRuntime.class Methods
+##### 13.2.2.1.2 PayaraMicroRuntime.class Methods
 Method | Description
 --- | ---
 `boolean deploy(String name, InputStream is)` | Deploys an application from an InputStream with the name specified.
 `boolean deploy(File war)` | Deploys the application located at the _war_ parameter path.
 
-#### 10.2.2.2 Setup and Shutdown Methods
+#### 13.2.2.2 Setup and Shutdown Methods
 This section details the methods required for setting up Payara Micro instances.
 
-##### 10.2.2.2.1 PayaraMicro.class Methods
+##### 13.2.2.2.1 PayaraMicro.class Methods
 Method | Description
 `PayaraMicroRuntime bootStrap() throws BootstrapException` | Checks the supplied configuration parameters and starts a Payara Micro instance.
 `PayaraMicro getInstance()` | Obtains the static singleton instance of the Payara Micro server. If one does not exist, one will be created and returned.
 `PayaraMicro getInstance(boolean create)` | Obtains the static singleton instance of the Payara Micro server. If one does not exist and `create` is set to true, one will be created and returned, otherwise returns _null_.
 `void shutdown() throws BootstrapException` | Stops and shuts down the Payara Micro instance.
 
-##### 10.2.2.2.2 PayaraMicroRuntime.class Methods
+##### 13.2.2.2.2 PayaraMicroRuntime.class Methods
 Method | Description
 `void shutdown() throws BootstrapException` | Stops and shuts down the Payara Micro instance.
 
-#### 10.2.2.3 CDI Methods
+#### 13.2.2.3 CDI Methods
 This section details the methods used for firing CDI Events across running instances.
 
 Method | Description
@@ -557,7 +566,7 @@ Method | Description
 `removeClusterListener(PayaraClusterListener listener)` | Removes a Cluster Listener.
 `void publishCDIEvent(PayaraClusteredCDIEvent event)` | Publishes a CDI Event.
 
-#### 10.2.2.4 Run Methods
+#### 13.2.2.4 Run Methods
 This section details the methods used for running _asadmin_ commands or _Callable_ objects on bootstrapped instances.
 
 Method | Description
@@ -566,8 +575,8 @@ Method | Description
 `<T extends Serializable> Map<InstanceDescriptor, Future<T>> run (Callable<T> callable)` | Runs a Callable object on all members of a Payara Micro Cluster.
 `<T extends Serializable> Map<InstanceDescriptor, Future<T>> run (Collection<InstanceDescriptor> members, Callable<T> callable)` | Runs a Callable object on specified members of a Payara Micro Cluster.
 
-#### 10.2.2.5 Get Methods
-This section details the methods used for getting information on running Payara Micro instances. For information on the _Get_ methods of an un-bootstrapped instance, see the [Configuration Methods section](#1021-configuration-methods).
+#### 13.2.2.5 Get Methods
+This section details the methods used for getting information on running Payara Micro instances. For information on the _Get_ methods of an un-bootstrapped instance, see the [Configuration Methods section](#1321-configuration-methods).
 
 Method | Description
 `Collection<InstanceDescriptor> getClusteredPayaras()` | Returns a collection of instance descriptors for all the Payara Micros instances in a cluster.
