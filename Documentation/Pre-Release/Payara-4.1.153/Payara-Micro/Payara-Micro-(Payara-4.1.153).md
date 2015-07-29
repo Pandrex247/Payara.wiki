@@ -645,9 +645,9 @@ This section details the methods used for firing CDI Events across running insta
 Method | Description
 --- | ---
 `void addCDIEventListener(CDIEventListener listener)` | Adds a CDI Event Listener.
-`void addCDIEventListener(CDIEventListener listener)` | Removes a CDI Event Listener.
-`addClusterListener(PayaraClusterListener listener)` | Adds a Cluster Listener.
-`removeClusterListener(PayaraClusterListener listener)` | Removes a Cluster Listener.
+`void removeCDIEventListener(CDIEventListener listener)` | Removes a CDI Event Listener.
+`void addClusterListener(PayaraClusterListener listener)` | Adds a Cluster Listener.
+`void removeClusterListener(PayaraClusterListener listener)` | Removes a Cluster Listener.
 `void publishCDIEvent(PayaraClusteredCDIEvent event)` | Publishes a CDI Event.
 
 #### 13.2.2.4 Run Methods
