@@ -357,7 +357,7 @@ HTTPS Port | Gets or sets the HTTPS port for the instance to bind to. A HTTPS po
 No Clustering | Gets or sets whether clustering is enabled or disabled for an instance. | `boolean isNoCluster()` | `PayaraMicro setNoCluster(boolean noCluster)` | _false_ | 
 
 ### 8.2.2 Operation Methods
-This section details the other methods of the Payara Micro API are needed for the operation of Payara Micro instances.
+This section details the other methods of the Payara Micro API that operate Payara Micro instances.
 
 #### 8.2.2.1 Deployment Methods
 This section details the methods used for the deployment of applications to Payara Micro instances.

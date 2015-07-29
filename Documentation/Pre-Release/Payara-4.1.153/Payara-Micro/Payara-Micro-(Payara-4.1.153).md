@@ -363,9 +363,9 @@ There is no specific option for shutting down a Payara Micro instance.
 The only way to shut down an instance from the command line is to find the process ID of the Payara Micro instance, and send a kill signal to it.
 
 ## 6.2 Stopping an Instance Programmatically
-To shut down a Payara Micro instance programmatically, you will need to use the `shutdown()` method of the `PayaraMicro` class.
+To shut down a Payara Micro instance programmatically, you will need to use the `shutdown()` method of the `PayaraMicro` or `PayaraMicroRuntime` class.
 
-You must call this method specifically on the instance of Payara Micro that you want to shut down, so will realistically only be used on a `PayaraMicro` instance variable:
+The `shutdown()` method of the `PayaraMicro` class must be called on the instance of Payara Micro that you want to shut down, so will realistically only be used on a `PayaraMicro` instance variable:
 
 ```Java
 import fish.payara.micro.BootstrapException;
@@ -379,6 +379,24 @@ public class EmbeddedPayara
         micro.bootStrap();
         
         micro.shutdown();
+    }
+}
+```
+
+The `shutdown()` method of the `PayaraMicroRuntime` class is tied to the object instance, so is used in much the same way:
+
+```Java
+import fish.payara.micro.PayaraMicro;
+import fish.payara.micro.BootstrapException;
+import fish.payara.micro.PayaraMicroRuntime;
+
+public class EmbeddedPayara 
+{
+    public static void main(String[] args) throws BootstrapException 
+    {
+        PayaraMicroRuntime instance = PayaraMicro.bootstrap();
+
+        instance.shutdown();
     }
 }
 ```
@@ -468,7 +486,7 @@ Configuration Option | Description | Default Value
 This section contains documentation on the Payara Micro API.
 
 ### 10.2.1 Configuration Methods
-This section details the instance configuration methods of the Payara Micro API.
+This section details the PayaraMicro.class configuration methods that are used during the bootstrap process.
 
 Configuration Operand | Description | Get Method | Set Method | Default Value | Command Line Equivalent
 --- | --- | --- | --- | --- | ---
@@ -484,23 +502,68 @@ Minimum HTTP Threads | Gets or sets the minimum number of threads in the HTTP th
 Root Directory | Gets or sets the root configuartion directory. | `File getRootDir()` | `PayaraMicro setRootDir(File rootDir)` | `null` | `--rootDir`
 HTTPS Port | Gets or sets the HTTPS port for the instance to bind to. A HTTPS port is not bound unless this value is manually set. | `int getSslPort()` | `PayaraMicro setSslPort(int sslPort)` | -2147483648 (MIN_VALUE) (Default value of 8443 set in default domain.xml is not read into instance variable) | `--sslPort`
 No Clustering | Gets or sets whether clustering is enabled or disabled for an instance. | `boolean isNoCluster()` | `PayaraMicro setNoCluster(boolean noCluster)` | _false_ | 
+HTTP Auto-Binding | Enables or Disables auto-binding of the HTTP port for an instance. | `boolean getHttpAutoBind()` | `PayaraMicro setHttpAutoBind(boolean httpAutoBind)` | _false_ | `--autoBindHttp`
+HTTPS Auto-Binding | Enables or Disables auto-binding of the HTTPS port for an instance. | `boolean getSslAutoBind()` | `PayaraMicro setSslAutoBind(boolean sslAutoBind)` | _false_ | `--autoBindSsl`
+Auto-Bind Range | Sets the range for HTTP and HTTPS port auto-binding. | `int getAutoBindRange()` | `PayaraMicro setAutoBindRange(int autoBindRange)` | 5 | `--autoBindRange`
 
 ### 10.2.2 Operation Methods
-This section details the other methods of the Payara Micro API are needed for the operation of Payara Micro instances.
+This section details the other methods of the Payara Micro API that operate Payara Micro instances. `PayaraMicro.class` methods are used during the bootstrap process, whereas `PayaraMicroRuntime.class` methods are used on running instances.
 
 #### 10.2.2.1 Deployment Methods
 This section details the methods used for the deployment of applications to Payara Micro instances.
 
-Method | Description | Default Value | Command Line Equivalent
+##### 10.2.2.1.1 PayaraMicro.class Methods
+Method | Description | Command Line Equivalent
 --- | --- | --- | ---
-`PayaraMicro addDeployment(String pathToWar)` | Adds the file found at the location of the `pathToWar` parameter to the list of files to be deployed upon starting the instance. | N/A | `--deploy`
-`PayaraMicro addDeploymentFile(File file)` | Adds the file associated with the `file` parameter to the list of files to be deployed upon starting the instance. | N/A | `--deploy`
+`PayaraMicro addDeployment(String pathToWar)` | Adds the file found at the location of the `pathToWar` parameter to the list of files to be deployed upon starting the instance. | `--deploy`
+`PayaraMicro addDeploymentFile(File file)` | Adds the file associated with the `file` parameter to the list of files to be deployed upon starting the instance. | `--deploy`
+
+##### 10.2.2.1.2 PayaraMicroRuntime.class Methods
+Method | Description
+--- | ---
+`boolean deploy(String name, InputStream is)` | Deploys an application from an InputStream with the name specified.
+`boolean deploy(File war)` | Deploys the application located at the _war_ parameter path.
 
 #### 10.2.2.2 Setup and Shutdown Methods
 This section details the methods required for setting up Payara Micro instances.
 
+##### 10.2.2.2.1 PayaraMicro.class Methods
 Method | Description
 `PayaraMicroRuntime bootStrap() throws BootstrapException` | Checks the supplied configuration parameters and starts a Payara Micro instance.
 `PayaraMicro getInstance()` | Obtains the static singleton instance of the Payara Micro server. If one does not exist, one will be created and returned.
 `PayaraMicro getInstance(boolean create)` | Obtains the static singleton instance of the Payara Micro server. If one does not exist and `create` is set to true, one will be created and returned, otherwise returns _null_.
 `void shutdown() throws BootstrapException` | Stops and shuts down the Payara Micro instance.
+
+##### 10.2.2.2.2 PayaraMicroRuntime.class Methods
+Method | Description
+`void shutdown() throws BootstrapException` | Stops and shuts down the Payara Micro instance.
+
+#### 10.2.2.3 CDI Methods
+This section details the methods used for firing CDI Events.
+
+##### 10.2.2.3.1 PayaraMicroRuntime.class Methods
+Method | Description
+`void addCDIEventListener(CDIEventListener listener)` | Adds a CDI Event Listener.
+`void addCDIEventListener(CDIEventListener listener)` | Removes a CDI Event Listener.
+`addClusterListener(PayaraClusterListener listener)` | Adds a Cluster Listener.
+`removeClusterListener(PayaraClusterListener listener)` | Removes a Cluster Listener.
+`void publishCDIEvent(PayaraClusteredCDIEvent event)` | Publishes a CDI Event.
+
+#### 10.2.2.4 Run Methods
+This section details the methods used for running _asadmin_ commands or _Callable_ objects.
+
+##### 10.2.2.4.1 PayaraMicroRutime.class Methods
+Method | Description
+`Map<InstanceDescriptor, Future<ClusterCommandResult>> run (String command, String... args )` | Runs an asadmin command on all members of a Payara Micro Cluster.
+`Map<InstanceDescriptor, Future<ClusterCommandResult>> run (Collection<InstanceDescriptor> members, String command, String... args )` | Runs an asadmin command on specified members of a Payara Micro Cluster.
+`<T extends Serializable> Map<InstanceDescriptor, Future<T>> run (Callable<T> callable)` | Runs a Callable object on all members of a Payara Micro Cluster.
+`<T extends Serializable> Map<InstanceDescriptor, Future<T>> run (Collection<InstanceDescriptor> members, Callable<T> callable)` | Runs a Callable object on specified members of a Payara Micro Cluster.
+
+#### 10.2.2.5 Get Methods
+This section details the methods used for getting information on running Payara Micro instances.
+
+Method | Description
+`Collection<InstanceDescriptor> getClusteredPayaras()` | Returns a collection of instance descriptors for all the Payara Micros instances in a cluster.
+`Collection<String> getDeployedApplicationNames()` | Returns the names of the deployed applications.
+`String getInstanceName()` | Returns the instance name.
+`InstanceDescriptor getLocalDescriptor()` | Returns the instance descriptor of the instance the method is run on.
