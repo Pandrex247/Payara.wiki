@@ -7,21 +7,21 @@ Payara is built from GlassFish Open Source Edition 4.x, full documentation for G
 
 Click on any of the page links below or in the sidebar to navigate through the documentation.  
 
-Documentation for the next release can be found [here](#pre-release-41153).
+Documentation for the next release can be found [here](#pre-release-41154).
 
 For the documentation pertaining to previous releases of Payara Server, see [here](Previous-Releases).
 
-## Current Release (4.1.152.1)
-* [Patch Notes](Patch-Notes-(Payara-4.1.152.1))
-* [Hazelcast](Hazelcast-(Payara-4.1.152.1))
-* [JBatch](JBatch-(Payara-4.1.152.1))  
-* [JCache](JCache-(Payara-4.1.152.1))  
-* [Payara Micro](Payara-Micro-(Payara-4.1.152.1))  
-
-## Pre-Release (4.1.153)
+## Current Release (4.1.153)
+* [Patch Notes](Patch-Notes-(Payara-4.1.153))
 * [Hazelcast](Hazelcast-(Payara-4.1.153))
 * [JBatch](JBatch-(Payara-4.1.153))  
 * [JCache](JCache-(Payara-4.1.153))  
 * [Payara Micro](Payara-Micro-(Payara-4.1.153))  
+
+## Pre-Release (4.1.154)
+* [Hazelcast](Hazelcast-(Payara-4.1.154))
+* [JBatch](JBatch-(Payara-4.1.154))  
+* [JCache](JCache-(Payara-4.1.154))  
+* [Payara Micro](Payara-Micro-(Payara-4.1.154))  
 
 ## [**Previous Releases**](Previous-Releases)  
