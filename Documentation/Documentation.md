@@ -12,7 +12,7 @@ Documentation for the next release can be found [here](#pre-release-41154).
 For the documentation pertaining to previous releases of Payara Server, see [here](Previous-Releases).
 
 ## Current Release (4.1.153)
-* [Patch Notes](Patch-Notes-(Payara-4.1.153))
+* [Release Notes](Release-Notes-(Payara-4.1.153))
 * [Hazelcast](Hazelcast-(Payara-4.1.153))
 * [JBatch](JBatch-(Payara-4.1.153))  
 * [JCache](JCache-(Payara-4.1.153))  
