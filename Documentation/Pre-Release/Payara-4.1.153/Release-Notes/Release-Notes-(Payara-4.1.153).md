@@ -22,33 +22,33 @@ This section details the modules that have been updated since the last release (
 
 # Enhancements
 This section details the GitHub issues marked as enhancements that have been implemented for this release.
+
+* [61 - Docker support?](https://github.com/payara/Payara/issues/61)
+* [175 - Add extra usage instructions for set-batch-runtime-configuration Asadmin command](https://github.com/payara/Payara/issues/175)
+* [188 - CDI container should be able to inject Cache](https://github.com/payara/Payara/issues/188)
+* [297 - Make Payara Micro Failfast](https://github.com/payara/Payara/issues/297)
+* [314 - Extend Payara Micro api to enable deployment from an InputStream](https://github.com/payara/Payara/issues/314)
 * [321 - Support all attribute names in set-log-attributes](https://github.com/payara/Payara/issues/321)
-* [349 - Don't make me think about payaradomain vs. domain1 (have `asadmin start-domain` "just work")](https://github.com/payara/Payara/issues/349)
+* [325 - Jcache enhancements](https://github.com/payara/Payara/pull/325)
 * [332 - Review file handling for Master Password](https://github.com/payara/Payara/issues/332)
 * [333 - file permissions should be set on master-password file using NIO2 file attribute api rather than chmod-via-ProcessBuilder](https://github.com/payara/Payara/issues/333)
 * [334 - file permissions should be set on glassfish client password file using NIO2 file attribute api rather than chmod-via-ProcessBuilder](https://github.com/payara/Payara/issues/334)
-* [314 - Extend Payara Micro api to enable deployment from an InputStream](Extend Payara Micro api to enable deployment from an InputStream)
-* [297 - Extend Payara Micro api to enable deployment from an InputStream](https://github.com/payara/Payara/issues/297)
-* [175 - Add extra usage instructions for set-batch-runtime-configuration Asadmin command](https://github.com/payara/Payara/issues/175)
 * [339 - Upgrade to Hazelcast 3.5 for JCache fix](https://github.com/payara/Payara/issues/339)
-* [188 - CDI container should be able to inject Cache](https://github.com/payara/Payara/issues/188)
-* [61 - Docker support?](https://github.com/payara/Payara/issues/61)
-
-* [361 - Update Japanese translation](https://github.com/payara/Payara/pull/361)
 * [347 - Payara micro enhancements](https://github.com/payara/Payara/pull/347)
-* [325 - Jcache enhancements](https://github.com/payara/Payara/pull/325)
+* [349 - Don't make me think about payaradomain vs. domain1 (have `asadmin start-domain` "just work")](https://github.com/payara/Payara/issues/349)
 * [359 - Automatically increment busy payara micro http and https ports](https://github.com/payara/Payara/pull/359)
+* [361 - Update Japanese translation](https://github.com/payara/Payara/pull/361)
 
 # Fixed Issues
 This section details the GitHub issues marked as bugs that have been fixed for this release.
 
-* [329 - Add support for access-logging of session attributes](https://github.com/payara/Payara/issues/329)
-* [330 - glassfish-ha module uses incorrect groupId for ha-hazelcast-store dependency](https://github.com/payara/Payara/issues/330)
+* [204 - JBatch fails to execute job on @Startup](https://github.com/payara/Payara/issues/204)
 * [276 - lib/ext does not exist in domains created by 4.1.152 resulting in failure during add-library](https://github.com/payara/Payara/issues/276)
+* [288 - payara embedded/micro artifacts unresolvable in maven central repo](https://github.com/payara/Payara/issues/288)
 * [291 - Fix of domainConfig argument, the index specified error.](https://github.com/payara/Payara/pull/291)
 * [293 - Fix Payara Micro Warnings on boot](https://github.com/payara/Payara/issues/293)
-* [288 - payara embedded/micro artifacts unresolvable in maven central repo](https://github.com/payara/Payara/issues/288)
-* [204 - JBatch fails to execute job on @Startup](https://github.com/payara/Payara/issues/204)
+* [329 - Add support for access-logging of session attributes](https://github.com/payara/Payara/issues/329)
+* [330 - glassfish-ha module uses incorrect groupId for ha-hazelcast-store dependency](https://github.com/payara/Payara/issues/330)
 
 ## Upstream Fixes
 This section details the fixes brought in from the GlassFish upstream.
