@@ -40,7 +40,7 @@
       * [13.2.2.5 Get Methods](#13225-get-methods)
 
 # 1. Overview
-This page shall cover how to use Payara Micro 4.1.152.1.  
+This page shall cover how to use Payara Micro 4.1.153.  
 
 Payara Micro is an embedded release of Payara built from the Payara Embedded Web release. It allows you to deploy and run WAR files from the command line with a single command, and also features automatic, dynamic clustering with Hazelcast.
 
@@ -256,7 +256,7 @@ public class EmbeddedPayara
 ```
 
 ### 4.2.2 Deploying an Application Programmatically to a Bootstrapped Instance
-There are two methods available for deploying an application to a bootstrapped instance: `deploy(File war)` and `deploy(String name, InputStream is)`.
+There are three methods available for deploying an application to a bootstrapped instance: `deploy(File war)`, `deploy(String name, InputStream is)`, and `deploy(String name, String contextRoot, InputStream is)`.
 
 The first works in the same way as the `addDeploymentFile` method described in [section 4.2.1](#421-deploying-an-application-programmatically-during-bootstrap).
 
@@ -308,7 +308,38 @@ public class EmbeddedPayara
 }
 ```
 
-As an alternative to using the two methods above, you can use the `run(Collection<InstanceDescriptor> members, String command, String... args )` method to run the `deploy` asadmin command. To deploy to a single instance, you must create a _members_ Collection only containing a single instance.
+The third method works in the same way as the previous method, but allows you to specify the context root of the application. The following example would deploy the _test_ application to a context root of _/app_:
+
+```Java
+import fish.payara.micro.PayaraMicro;
+import fish.payara.micro.BootstrapException;
+import fish.payara.micro.PayaraMicroRuntime;
+import java.io.FileInputStream;
+import java.io.IOException;
+import java.io.InputStream;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+
+public class EmbeddedPayara 
+{
+    public static void main(String[] args) throws BootstrapException 
+    {
+        PayaraMicroRuntime instance = PayaraMicro.bootstrap();
+        
+        try (InputStream is = new FileInputStream("/home/user/test.war"))
+        {        
+            instance.deploy("test", "app", is);
+        }
+        
+        catch (IOException ex)
+        {
+            Logger.getLogger(EmbeddedPayara.class.getName()).log(Level.SEVERE, null, ex);
+        }
+    }
+}
+```
+
+As an alternative to using the methods above, you can use the `run(Collection<InstanceDescriptor> members, String command, String... args )` method to run the `deploy` asadmin command. To deploy to a single instance, you must create a _members_ Collection only containing a single instance.
 
 As an example of deploying an application to only the local instance with the run command:
 
@@ -621,7 +652,9 @@ Method | Description | Command Line Equivalent
 Method | Description
 --- | ---
 `boolean deploy(String name, InputStream is)` | Deploys an application from an InputStream with the name specified.
+`boolean deploy(String name, String contextRoot, InputStream is)` | Deploys an application from an InputStream, with the specified name and context root.
 `boolean deploy(File war)` | Deploys the application located at the _war_ parameter path.
+`boolean undeploy(String name)` | Un-deploys the specified application.
 
 #### 13.2.2.2 Setup and Shutdown Methods
 This section details the methods required for setting up Payara Micro instances.
