@@ -8,14 +8,14 @@ This section details the issues marked as enhancements that have been implemente
 
 # Fixed Issues
 This section details the issues marked as bugs that have been fixed for this release.
-* [327. Tyrus send partial message more than buffer size will cause exception in catalina OutputBuffer](https://github.com/payara/Payara/issues/327)
-* [371. Creating an HTTP listener with security enabled using web admin console doesn't work](https://github.com/payara/Payara/issues/371)
-* [395. IllegalArgumentException when starting a payara micro on Windows via cli with --rootDir or --domainConfig](https://github.com/payara/Payara/issues/395)
+* [327 - Tyrus send partial message more than buffer size will cause exception in catalina OutputBuffer](https://github.com/payara/Payara/issues/327)
+* [371 - Creating an HTTP listener with security enabled using web admin console doesn't work](https://github.com/payara/Payara/issues/371)
+* [395 - IllegalArgumentException when starting a payara micro on Windows via cli with --rootDir or --domainConfig](https://github.com/payara/Payara/issues/395)
 
 
 * PAYARA-266 - Unable to add or remove java debug option using asadmin
 * PAYARA-349 - Batch configuration requires data source on DAS
-* [PAYARA-370 Fixes confusing typo in the admin console](https://github.com/payara/Payara/pull/390)
+* [PAYARA-370 - Fixes confusing typo in the admin console](https://github.com/payara/Payara/pull/390)
 * PAYARA-372 - JMS broker issues when broker port is already in use
 * PAYARA-373 - REST interface to create auth-realm fails
 
