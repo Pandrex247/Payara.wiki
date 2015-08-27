@@ -10,7 +10,7 @@ This section details the issues marked as enhancements that have been implemente
 This section details the issues marked as bugs that have been fixed for this release.
 
 ### Payara Fixes
-This section details the fixes implemented into Payara by the Payara team or community.
+This section details the fixes implemented by the Payara team or community.
 * [327 - Tyrus send partial message more than buffer size will cause exception in catalina OutputBuffer](https://github.com/payara/Payara/issues/327)
 * [371 - Creating an HTTP listener with security enabled using web admin console doesn't work](https://github.com/payara/Payara/issues/371)
 * [395 - IllegalArgumentException when starting a payara micro on Windows via cli with --rootDir or --domainConfig](https://github.com/payara/Payara/issues/395)
