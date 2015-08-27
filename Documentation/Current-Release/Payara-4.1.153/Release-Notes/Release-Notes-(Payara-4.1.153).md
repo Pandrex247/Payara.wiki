@@ -1,6 +1,5 @@
 # Release Highlights
 This release has several notable features:
-
 * The Payara Micro API has been improved, now granting control over running instances and the ability to run asadmin commands.
 * There is now an auto-binding feature for the HTTP and HTTPS ports of Payara Micro instances. This feature allows Payara Micro instances to automatically find a free port if the default or specified HTTP or HTTPS ports are already bound to.
 * This release also introduces the Payara-Blue series of distributions, built using the IBM JDK for AIX systems.
@@ -8,7 +7,7 @@ This release has several notable features:
 See the [What's new in Payara 4.1.153](http://payara.co.uk/whats-new-in-payara-server-41153) blog for descriptions of these features.
 
 # Updated Modules
-This section details the modules that have been updated since the last release (4.1.151).
+This section details the modules that have been updated since the last release (4.1.152.1).
 * Mojarra 2.2.11
 * Javax XML Registry API 1.0.7
 * Weld 2.2.13.Final
@@ -22,7 +21,6 @@ This section details the modules that have been updated since the last release (
 
 # Enhancements
 This section details the GitHub issues marked as enhancements that have been implemented for this release.
-
 * [61 - Docker support?](https://github.com/payara/Payara/issues/61)
 * [175 - Add extra usage instructions for set-batch-runtime-configuration Asadmin command](https://github.com/payara/Payara/issues/175)
 * [188 - CDI container should be able to inject Cache](https://github.com/payara/Payara/issues/188)
@@ -41,7 +39,6 @@ This section details the GitHub issues marked as enhancements that have been imp
 
 # Fixed Issues
 This section details the GitHub issues marked as bugs that have been fixed for this release.
-
 * [204 - JBatch fails to execute job on @Startup](https://github.com/payara/Payara/issues/204)
 * [276 - lib/ext does not exist in domains created by 4.1.152 resulting in failure during add-library](https://github.com/payara/Payara/issues/276)
 * [288 - payara embedded/micro artifacts unresolvable in maven central repo](https://github.com/payara/Payara/issues/288)
@@ -52,7 +49,6 @@ This section details the GitHub issues marked as bugs that have been fixed for t
 
 ## Upstream Fixes
 This section details the fixes brought in from the GlassFish upstream.
-
 * [Fix for GLASSFISH-20856](https://java.net/jira/browse/GLASSFISH-20856)
 * [fix for bug GLASSFISH-20864](https://java.net/jira/browse/GLASSFISH-20864)
 * [Glassfish part of the fix of the https://java.net/jira/browse/GRIZZLY-1786](https://github.com/payara/Payara/commit/68d6f1e810b23e177efdf1f7040e2e46406f606a)
