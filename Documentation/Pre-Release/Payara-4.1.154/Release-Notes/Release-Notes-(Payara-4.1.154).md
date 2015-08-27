@@ -12,11 +12,13 @@ This section details the issues marked as bugs that have been fixed for this rel
 * [371. Creating an HTTP listener with security enabled using web admin console doesn't work](https://github.com/payara/Payara/issues/371)
 * [395. IllegalArgumentException when starting a payara micro on Windows via cli with --rootDir or --domainConfig](https://github.com/payara/Payara/issues/395)
 
+
 * PAYARA-266 - Unable to add or remove java debug option using asadmin
 * PAYARA-349 - Batch configuration requires data source on DAS
 * [PAYARA-370 Fixes confusing typo in the admin console](https://github.com/payara/Payara/pull/390)
 * PAYARA-372 - JMS broker issues when broker port is already in use
 * PAYARA-373 - REST interface to create auth-realm fails
+
 
 * [GLASSFISH-21007 - HTTP Upgrade handler init called twice when access log is turned on](https://java.net/jira/browse/GLASSFISH-21007)
 
