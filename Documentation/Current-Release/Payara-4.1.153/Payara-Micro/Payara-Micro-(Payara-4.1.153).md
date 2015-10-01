@@ -748,4 +748,4 @@ Javadocs can be found at the following links:
 
 Class | Link
 --- | ---
-PayaraMicro.java | [payara.nucleus.micro.docs](#http://payara.github.io/Payara/nucleus_API/payara-modules/payara-micro/target/apidocs/fish/payara/micro/PayaraMicro.html)
+PayaraMicro.java | [payara.nucleus.micro.docs](http://payara.github.io/Payara/nucleus_API/payara-modules/payara-micro/target/apidocs/fish/payara/micro/PayaraMicro.html)
