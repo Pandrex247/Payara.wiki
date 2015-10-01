@@ -590,11 +590,11 @@ The first thing you must do to listen for CDI events is create a bus. To do this
     ClusteredCDIEventBus bus;`
 
 Then initialize the bus:
+
 `    @Override
     public void init() throws ServletException {
         super.init();
         theBean.init();
-        
         // The clustered CDI bus must be intialised to receive events
         bus.initialize();
     } `
