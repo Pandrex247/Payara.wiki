@@ -745,6 +745,7 @@ Method | Description
 #### 13.2.2.6. Javadocs
 
 Javadocs can be found at the following links:
+
 Class | Link
 --- | ---
 PayaraMicro.java | http://payara.github.io/Payara/nucleus_API/payara-modules/payara-micro/target/apidocs/fish/payara/micro/PayaraMicro.html 
