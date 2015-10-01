@@ -593,10 +593,10 @@ Then initialize the bus:
 
 `    @Override
     public void init() throws ServletException {
-        super.init();
-        theBean.init();
-        // The clustered CDI bus must be intialised to receive events
-        bus.initialize();
+super.init();
+theBean.init();
+// The clustered CDI bus must be intialised to receive events
+bus.initialize();
     } `
 
 There are 2 key annotations for firing and listening to CDI Events in Payara Micro. 
