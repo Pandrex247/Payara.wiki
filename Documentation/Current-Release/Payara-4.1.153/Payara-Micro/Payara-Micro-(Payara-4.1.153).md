@@ -591,11 +591,13 @@ The first thing you must do to listen for CDI events is create a bus. To do this
 
 Then initialize the bus:
 
-`    @Override
+    `@Override
     public void init() throws ServletException {
- super.init();
- theBean.init();// The clustered CDI bus must be intialised to receive events
- bus.initialize();
+        super.init();
+        theBean.init();
+        
+        // The clustered CDI bus must be intialised to receive events
+        bus.initialize();
     } `
 
 There are 2 key annotations for firing and listening to CDI Events in Payara Micro. 
