@@ -593,9 +593,13 @@ Then initialize the bus:
 
 `    @Override
     public void init() throws ServletException {
+
 super.init();
+
 theBean.init();
+
 // The clustered CDI bus must be intialised to receive events
+
 bus.initialize();
     } `
 
@@ -745,4 +749,4 @@ Method | Description
 Javadocs can be found at the following links:
 Class | Link
 --- | ---
-`PayaraMicro.java` | http://payara.github.io/Payara/nucleus_API/payara-modules/payara-micro/target/apidocs/fish/payara/micro/PayaraMicro.html 
+PayaraMicro.java | http://payara.github.io/Payara/nucleus_API/payara-modules/payara-micro/target/apidocs/fish/payara/micro/PayaraMicro.html 
