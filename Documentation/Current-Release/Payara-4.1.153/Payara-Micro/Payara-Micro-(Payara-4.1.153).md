@@ -588,6 +588,7 @@ Payara Micro has the ability to listen for and fire CDI events across the cluste
 The first thing you must do to listen for CDI events is create a bus. To do this inject the ClusteredCDIEventBus class into your code like so:
 `@Inject
     ClusteredCDIEventBus bus;`
+
 Then initialize the bus:
 `    @Override
     public void init() throws ServletException {
@@ -744,4 +745,4 @@ Method | Description
 Javadocs can be found at the following links:
 Class | Link
 --- | ---
-PayaraMicro.java | http://payara.github.io/Payara/nucleus_API/payara-modules/payara-micro/target/apidocs/fish/payara/micro/PayaraMicro.html 
+`PayaraMicro.java` | http://payara.github.io/Payara/nucleus_API/payara-modules/payara-micro/target/apidocs/fish/payara/micro/PayaraMicro.html 
