@@ -38,7 +38,7 @@
       * [13.2.2.3 CDI Methods](#13223-cdi-methods)
       * [13.2.2.4 Run Methods](#13224-run-methods)
       * [13.2.2.5 Get Methods](#13225-get-methods)
-      * [13.2.2.6 Javadocs](#13226-Javadocs)
+      * [13.2.2.6 Javadocs](#13226-javadocs)
 
 # 1. Overview
 This page shall cover how to use Payara Micro 4.1.153.  
