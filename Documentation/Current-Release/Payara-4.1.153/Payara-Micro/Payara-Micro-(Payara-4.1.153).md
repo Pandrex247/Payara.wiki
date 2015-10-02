@@ -586,7 +586,7 @@ Both return a Map with a key/value type of `<InstanceDescriptor, Future<T>>`, wh
 # 12. Firing and Listening for CDI Events
 Payara Micro has the ability to listen for and fire CDI events across the cluster of a PayaraMicroRuntime instance.
 
-The first thing you must do to listen for CDI events is create a bus. To do this inject the ClusteredCDIEventBus class into your code like so:
+The first thing you must do to listen for CDI events is create an event bus. To do this inject the ClusteredCDIEventBus class into your code like so:
 `@Inject
     ClusteredCDIEventBus bus;`
 
