@@ -40,7 +40,7 @@
       * [13.2.2.5 Get Methods](#13225-get-methods)
 
 # 1. Overview
-This page shall cover how to use Payara Micro 4.1.154.  
+This page shall cover how to use Payara Micro 4.1.1.154.  
 
 Payara Micro is an embedded release of Payara built from the Payara Embedded Web release. It allows you to deploy and run WAR files from the command line with a single command, and also features automatic, dynamic clustering with Hazelcast.
 
