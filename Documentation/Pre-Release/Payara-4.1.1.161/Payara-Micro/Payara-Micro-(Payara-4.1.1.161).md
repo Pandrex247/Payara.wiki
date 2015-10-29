@@ -38,6 +38,7 @@
       * [13.2.2.3 CDI Methods](#13223-cdi-methods)
       * [13.2.2.4 Run Methods](#13224-run-methods)
       * [13.2.2.5 Get Methods](#13225-get-methods)
+    * [13.2.3 Javadoc](#1323-javadoc)
 
 # 1. Overview
 This page shall cover how to use Payara Micro 4.1.1.161.  
@@ -702,3 +703,7 @@ Method | Description
 `Collection<String> getDeployedApplicationNames()` | Returns the names of the deployed applications.
 `String getInstanceName()` | Returns the instance name.
 `InstanceDescriptor getLocalDescriptor()` | Returns the instance descriptor of the instance the method is run on.
+
+### 13.2.3 Javadoc
+
+The Javadoc for the most recent version of the Payara Micro API can be found at the following link: http://payara.github.io/Payara/nucleus_API/payara-modules/payara-micro/target/apidocs/
