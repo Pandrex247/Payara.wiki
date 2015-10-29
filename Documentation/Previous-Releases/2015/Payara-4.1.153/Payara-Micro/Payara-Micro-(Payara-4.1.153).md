@@ -744,4 +744,4 @@ Method | Description
 
 ### 13.2.3 Javadoc
 
-The Javadoc for the most recent version of the Payara Micro API can be found at the following link: http://payara.github.io/Payara/nucleus_API/payara-modules/payara-micro/target/apidocs/
+The Javadoc for the most recent version of the Payara Micro API can be found at the following address: http://payara.github.io/Payara/nucleus_API/payara-modules/payara-micro/target/apidocs/
