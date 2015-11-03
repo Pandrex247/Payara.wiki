@@ -3,7 +3,7 @@
 ## Welcome to the Payara Wiki Documentation page
 This page is the root page for documentation of the current Payara Server release.
 
-Payara is built from GlassFish Open Source Edition 4.x, full documentation for GlassFish is available https://glassfish.java.net/documentation.html  
+Payara Server is derived from GlassFish Open Source Edition 4.x, full documentation for GlassFish is available from the GlassFish website https://glassfish.java.net
 
 Click on any of the page links below or in the sidebar to navigate through the documentation.  
 
