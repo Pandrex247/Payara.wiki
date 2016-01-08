@@ -15,7 +15,7 @@ __Usage:__ `./asadmin healthcheck-configure-service --serviceName=healthcheck-cp
 
 __Aim:__ Enables/Disables or configures the execution timing of a given service specified with a name.  Command updates the domain.xml with provided configurations but does not apply changes directly to the working service by default. _dynamic_ attribute should be set to _true_ in order to apply the changes directly.
 
-## `healthcheck-configure-service-threshold'
+## `healthcheck-configure-service-threshold`
 __Usage:__ `./asadmin healthcheck-configure-service-threshold --serviceName=healthcheck-cpu --dynamic=true|false --thresholdCritical=90 --thresholdWarning=50 --thresholdGood=0`
 
 __Aim:__ Configures critical, warning and good threshold values for a service specified with its name. Command updates the domain.xml with provided configurations but does not apply changes directly to the working service by default. _dynamic_ attribute should be set to _true_ in order to apply the changes directly.
