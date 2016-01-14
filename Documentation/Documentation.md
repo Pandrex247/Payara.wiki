@@ -16,7 +16,8 @@ For the documentation pertaining to previous releases of Payara Server, see [her
 * [Hazelcast](Hazelcast-(Payara-4.1.1.154))
 * [JBatch](JBatch-(Payara-4.1.1.154))  
 * [JCache](JCache-(Payara-4.1.1.154))  
-* [Payara Micro](Payara-Micro-(Payara-4.1.1.154))  
+* [Payara Micro](Payara-Micro-(Payara-4.1.1.154))
+* [Payara Basic Guide](Payara-Basic-Guide-(Payara-4.1.1.154))   
 
 ## Pre-Release (4.1.1.161)
 * [Hazelcast](Hazelcast-(Payara-4.1.1.161))
