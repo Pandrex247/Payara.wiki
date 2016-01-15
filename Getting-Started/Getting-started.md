@@ -4,8 +4,8 @@
 * [3. Starting Payara Server](#3-starting-payara-server)
 * [4. Accessing the Administration Console](#4-accessing-the-administration-console)
 * [5. Deploying an Application](#5-deploying-an-application)
-  * [5.1 Deploying using Asadmin](#51-deploying-using-asadmin)
-  * [5.2 Deploying using Administration console](#52-deploying-using-administration-console)
+  * [5.1 Deploying using Asadmin](#51--deploying-using-asadmin)
+  * [5.2 Deploying using Administration console](#52--deploying-using-administration-console)
 
 # 1. Overview
 This page covers how to download Payara Server, start Payara Server, access the Administration Console, deploy an application and how to access the deployed application. 
