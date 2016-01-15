@@ -7,6 +7,9 @@ In this wiki you will find documentation for how to use the new features integra
 ## [Build Instructions](Build-Instructions)
 On this page you'll find the instructions for building Payara from the source code.
 
+## [Getting Started](Getting-Started)
+On this page you'll find the instructions for getting started with Payara Server.
+
 ## [Documentation](Documentation)
 On this page you'll find the documentation for each of the releases of Payara Server.
 
