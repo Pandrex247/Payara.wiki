@@ -1,6 +1,8 @@
 [**Home**](Home)  
 
-[**Build Instructions**](Build-Instructions)
+[**Build Instructions**](Build-Instructions)  
+
+[**Getting Started**](Getting-Started)  
 
 [**Documentation**](Documentation)  
 
