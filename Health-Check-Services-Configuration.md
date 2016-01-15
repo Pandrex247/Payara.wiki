@@ -20,6 +20,7 @@ The main configuration tag is the `<health-check-service-configuration>` and it 
 * `<garbage-collector-checker>`: Calculates and prints out how many times GC is executed with its elapsed time.
 * `<machine-memory-usage-checker>`: Calculates the machine memory usage and prints out the percentage along with the total and used physical memory size.
 * `<heap-memory-usage-checker>`: Calculates the heap memory usage and prints out the percentage along with initial and committed heap sizes.
+* `<hogging-threads-checker>`: Identifies the threads that stuck on CPU-wise.
 
 They can all have the base attributes from the list given as follows.
 * __enabled__:Enables/Disables the specified checker
@@ -42,3 +43,9 @@ The threshold configurations can be specified in 3 different levels: _critical_,
     <property name="threshold-good" value="0"></property>
 </cpu-usage-checker>
 ```
+## Checkers with Customised Configuration
+
+####`<hogging-threads-checker>`
+Hogging Threads Checker offers 2 properties for configuration. They are as follows:
+* `threshold-percentage`: Defines the minimum percentage needed to count the thread is hogged CPU-wise. The percentage is calculated with the ratio of elapsed CPU time to checker execution interval. It default value is 95.
+* `retry-count`: Represents the count value that should be reached by the hogged thread in order to give health check messages to the user. Its default value is 3.
