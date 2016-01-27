@@ -13,15 +13,15 @@ __Aim:__ Lists the service names of all configured health check services.
 ## `healthcheck-configure-service`
 __Usage:__ `./asadmin healthcheck-configure-service --serviceName=<service.name> --enabled=true|false --dynamic=true|false --time=<integer.value> --unit=MICROSECONDS|MILLISECONDS|SECONDS|MINUTES|HOURS|DAYS`
 
-__Aim:__ Enables/Disables or configures the execution timing of a given service specified with a name.  Command updates the domain.xml with provided configurations but does not apply changes directly to the working service by default. _dynamic_ attribute should be set to _true_ in order to apply the changes directly.
+__Aim:__ Enables/Disables or configures the execution timing of a given service specified with a name.  Command updates the domain.xml with provided configurations but does not apply changes directly to the working service by default. _dynamic_ attribute should be set to _true_ in order to apply the changes directly. To have the newly added health check service configuration take effect, domain should be restarted. If this command gets executed before having the `<health-check-service-configuration>` tag defined in the domain.xml, it will also create the regarding tag. Keep in mind that if the `enabled` attribute of `<health-check-service-configuration>` is set to false, all services reside under the tag will be in passive mode.
 
 ## `healthcheck-configure-service-threshold`
 __Usage:__ `./asadmin healthcheck-configure-service-threshold --serviceName=<service.name> --dynamic=true|false --thresholdCritical=90 --thresholdWarning=50 --thresholdGood=0`
 
-__Aim:__ Configures critical, warning and good threshold values for a service specified with its name. Command updates the domain.xml with provided configurations but does not apply changes directly to the working service by default. _dynamic_ attribute should be set to _true_ in order to apply the changes directly.
+__Aim:__ Configures critical, warning and good threshold values for a service specified with its name. Command updates the domain.xml with provided configurations but does not apply changes directly to the working service by default. _dynamic_ attribute should be set to _true_ in order to apply the changes directly. In order to execute this command, there should be at least one service checker configuration defined within `<health-check-service-configuration>` tag. If none exits, `healthcheck-configure-service` command should be executed first.
 
 ## `get-healthcheck-configuration`
-__Usage:__ `./asadmin get-healtcheck-configuration`
+__Usage:__ `./asadmin get-healthcheck-configuration`
 
 __Aim:__ Lists the saved configuration for health check services in a columnar format. A sample output is as follows:
 ```
