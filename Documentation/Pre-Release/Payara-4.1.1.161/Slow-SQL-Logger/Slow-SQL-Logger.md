@@ -1,5 +1,5 @@
 # Slow SQL Logger
-Many performance problems in Enterprise Applications can be traced to slow database access. Payara Server includes capabilities to detect and log slow SQL queries executed via a Connection pool. The Slow SQL logger monitors all queries executed on the connection pool and if they exceed a configurable execution time in seconds a warning message is logged into the server log. The warning message (see below) logs the SQL query and the stack trace to the code executing the query. This enables rapid diagnosis pinpointing the exact lines of code to investigate.
+Many performance problems in Enterprise Applications can be traced to slow database access. Payara Server 161 (4.1.1.161) includes capabilities to detect and log slow SQL queries executed via a Connection pool. The Slow SQL logger monitors all queries executed on the connection pool and if they exceed a configurable execution time in seconds a warning message is logged into the server log. The warning message (see below) logs the SQL query and the stack trace to the code executing the query. This enables rapid diagnosis pinpointing the exact lines of code to investigate.
 
 ## Configuring the Slow SQL Logger
 There are a number of ways to configure the slow SQL threshold time on a connection pool.
@@ -15,7 +15,7 @@ The Slow Query log Threshold Time for a connection pool can also be configured v
 asadmin set domain.resources.jdbc-connection-pool.__TimerPool.slow-query-threshold-in-seconds=50
 ```
 ### Deployment
-In Java EE 7 a JDBC datasource can be deployed by adding annotations to a JavaEE component. The Slow Query Threshold time can be configured via these annotations.
+In Java EE 7 a JDBC datasource can be deployed by adding annotations to a JavaEE component. The Slow Query Threshold time can be configured via these annotations. Using annotations is the best way to configure the Slow SQL Query logger on Payara Micro.
 ```java
 @DataSourceDefinition(
     name = "java:app/MyApp/MyDS",
@@ -81,3 +81,7 @@ java.lang.Exception: Stack Trace shows code path to SQL
 	at org.eclipse.persistence.internal.jpa.QueryImpl.getResultList(QueryImpl.java:473)
 	at fish.payara.team.info.controllers.MemberSessionBean.getTeamMemberByName(MemberSessionBean.java:35)
 ```
+
+## Payara Micro Support
+
+Payara Micro also supports Slow SQL logging which brings powerful operational diagnostics to your micro-services platform. To enable Slow SQL logging your datasource must be deployed using the annotations described above.
