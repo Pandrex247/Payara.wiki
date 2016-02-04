@@ -23,6 +23,7 @@ For the documentation pertaining to previous releases of Payara Server, see [her
 * [Hazelcast](Hazelcast-(Payara-4.1.1.161))
 * [JBatch](JBatch-(Payara-4.1.1.161))  
 * [JCache](JCache-(Payara-4.1.1.161))  
-* [Payara Micro](Payara-Micro-(Payara-4.1.1.161))  
+* [Payara Micro](Payara-Micro-(Payara-4.1.1.161))
+* [Advanced JDBC Connection pool Configuration and Diagnostics](Advanced-JDBC)
 
 ## [**Previous Releases**](Previous-Releases)  
