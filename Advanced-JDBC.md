@@ -1,4 +1,5 @@
 #Advanced JDBC Configuration and Diagnostics.
+_Payara Server and Micro 161 (4.1.1.161) onwards_
 
 Payara Server 161 (4.1.1.161) and Payara Micro 161 introduce new capabilites for advanced JDBC connection pool configuration and diagnostics.
 
