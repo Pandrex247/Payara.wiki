@@ -25,5 +25,6 @@ For the documentation pertaining to previous releases of Payara Server, see [her
 * [JCache](JCache-(Payara-4.1.1.161))  
 * [Payara Micro](Payara-Micro-(Payara-4.1.1.161))
 * [Advanced JDBC Connection pool Configuration and Diagnostics](Advanced-JDBC)
+* [Healthcheck Service](Healthcheck-Service)
 
 ## [**Previous Releases**](Previous-Releases)  
