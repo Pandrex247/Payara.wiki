@@ -18,7 +18,6 @@ This section details the modules that have been updated since the last release (
 # Enhancements
 This section details the issues marked as enhancements that have been implemented for this release.
 
-* [490/PAYARA-473 –  Addition in Payara Wiki to admin console](https://github.com/payara/Payara/pull/490)
 * [511 – Add support for Informix for persisted ejb timers](https://github.com/payara/Payara/issues/511)
 * [512 – Update usages of EclipseLink](https://github.com/payara/Payara/issues/512)
 * [551/PAYARA-527 - Speed up Payara Micro boot times](https://github.com/payara/Payara/pull/551)

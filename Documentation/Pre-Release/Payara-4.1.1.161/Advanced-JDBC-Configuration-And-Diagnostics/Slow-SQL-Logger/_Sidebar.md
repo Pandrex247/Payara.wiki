@@ -1,4 +1,4 @@
-[**Home**](Home) > [**Documentation**](Documentation) > [**Pre-Release (4.1.1.161)**](Documentation#pre-release-411154) > [**Slow SQL Logger**](Slow-SQL-Logger-(Payara-4.1.1.161))
+[**Home**](Home) > [**Documentation**](Documentation) > [**Pre-Release (4.1.1.161)**](Documentation#pre-release-411154) > [**Advanced JDBC Configuration and Diagnostics**](Advanced-JDBC-Configuration-And-Diagnostics-(Payara-4.1.1.161)) > [**Slow SQL Logger**](Slow-SQL-Logger-(Payara-4.1.1.161))
 
 **Payara 4.1.1.161**  
 [Release Notes](Release-Notes-(Payara-4.1.1.161))  
