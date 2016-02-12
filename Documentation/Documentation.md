@@ -7,25 +7,26 @@ Payara Server is derived from GlassFish Open Source Edition 4.x, full documentat
 
 Click on any of the page links below or in the sidebar to navigate through the documentation.  
 
-Documentation for the next release can be found [here](#pre-release-411161).
+Documentation for the next release can be found [here](#pre-release-411162).
 
 For the documentation pertaining to previous releases of Payara Server, see [here](Previous-Releases).
 
-## Current Release (4.1.1.154)
-* [Release Notes](Release-Notes-(Payara-4.1.1.154))  
-* [Hazelcast](Hazelcast-(Payara-4.1.1.154))  
-* [JBatch](JBatch-(Payara-4.1.1.154))  
-* [JCache](JCache-(Payara-4.1.1.154))  
-* [Payara Micro](Payara-Micro-(Payara-4.1.1.154))
-* [Payara Basic Guide](Payara-Basic-Guide-(Payara-4.1.1.154))  
-
-## Pre-Release (4.1.1.161)
+## Current Release (4.1.1.161)
 * [Release Notes](Release-Notes-(Payara-4.1.1.161))  
+* [Advanced JDBC Configuration and Diagnostics](Advanced-JDBC-Configuration-And-Diagnostics-(Payara-4.1.1.161))  
 * [Hazelcast](Hazelcast-(Payara-4.1.1.161))  
 * [JBatch](JBatch-(Payara-4.1.1.161))  
 * [JCache](JCache-(Payara-4.1.1.161))  
-* [Payara Micro](Payara-Micro-(Payara-4.1.1.161))
-* [Advanced JDBC Configuration and Diagnostics](Advanced-JDBC-Configuration-And-Diagnostics-(Payara-4.1.1.161))  
+* [Payara Micro](Payara-Micro-(Payara-4.1.1.161)  
 * [Health Check Service](Health-Check-Service-(Payara-4.1.1.161))  
+
+## Pre-Release (4.1.1.162)
+* [Release Notes](Release-Notes-(Payara-4.1.1.162))  
+* [Advanced JDBC Configuration and Diagnostics](Advanced-JDBC-Configuration-And-Diagnostics-(Payara-4.1.1.162))  
+* [Hazelcast](Hazelcast-(Payara-4.1.1.162))  
+* [JBatch](JBatch-(Payara-4.1.1.162))  
+* [JCache](JCache-(Payara-4.1.1.162))  
+* [Payara Micro](Payara-Micro-(Payara-4.1.1.162))
+* [Health Check Service](Health-Check-Service-(Payara-4.1.1.162))  
 
 ## [**Previous Releases**](Previous-Releases)  
