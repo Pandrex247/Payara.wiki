@@ -11,14 +11,14 @@ Documentation for the next release can be found [here](#pre-release-411162).
 
 For the documentation pertaining to previous releases of Payara Server, see [here](Previous-Releases).
 
-## Current Release (4.1.1.161)
-* [Release Notes](Release-Notes-(Payara-4.1.1.161))  
-* [Advanced JDBC Configuration and Diagnostics](Advanced-JDBC-Configuration-And-Diagnostics-(Payara-4.1.1.161))  
-* [Hazelcast](Hazelcast-(Payara-4.1.1.161))  
-* [Health Check Service](Health-Check-Service-(Payara-4.1.1.161))  
-* [JBatch](JBatch-(Payara-4.1.1.161))  
-* [JCache](JCache-(Payara-4.1.1.161))  
-* [Payara Micro](Payara-Micro-(Payara-4.1.1.161))  
+## Current Release (4.1.1.161.1)
+* [Release Notes](Release-Notes-(Payara-4.1.1.161.1))  
+* [Advanced JDBC Configuration and Diagnostics](Advanced-JDBC-Configuration-And-Diagnostics-(Payara-4.1.1.161.1))  
+* [Hazelcast](Hazelcast-(Payara-4.1.1.161.1))  
+* [Health Check Service](Health-Check-Service-(Payara-4.1.1.161.1))  
+* [JBatch](JBatch-(Payara-4.1.1.161.1))  
+* [JCache](JCache-(Payara-4.1.1.161.1))  
+* [Payara Micro](Payara-Micro-(Payara-4.1.1.161.1))  
 
 ## Pre-Release (4.1.1.162)
 * [Release Notes](Release-Notes-(Payara-4.1.1.162))  
